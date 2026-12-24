@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sant Mat Shabd — Fábrica de Horizontes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --surface:#141a21; --surface-2:#1c232c; --surface-3:#232b36;
+  --border:#2a323c; --gold:#d4a017; --gold-soft:#e6b94a; --gold-dim:rgba(212,160,23,.15);
+  --blue:#7c9cbf; --text:#e6dfd0; --text-2:#8b949e; --text-3:#5a6270;
+  --jade:#5baa8b; --danger:#c9544a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%;display:block}
+.header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 30% 30%,var(--gold) 0%,#7a5a0a 70%);display:grid;place-items:center;color:#0d1117;font-family:var(--serif);font-weight:700;font-size:20px}
+.brand-name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
+.brand-tag{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.16em;font-weight:500}
+.search-wrap{flex:1;min-width:240px;position:relative}
+.search-input{width:100%;padding:11px 44px 11px 42px;background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--text);font-size:14.5px;transition:all .2s}
+.search-input::placeholder{color:var(--text-3)}
+.search-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim);background:var(--surface-2)}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:none;place-items:center;color:var(--text-2)}
+.search-clear:hover{background:var(--surface-3);color:var(--text)}
+.search-input:not(:placeholder-shown)~.search-clear{display:grid}
+.hero{position:relative;padding:64px 20px 48px;max-width:1180px;margin:0 auto;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,var(--gold-dim) 0%,transparent 60%);pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+.hero-title{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,72px);line-height:1.05;margin-bottom:18px}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:clamp(15px,1.6vw,17.5px);color:var(--text-2);max-width:640px;margin:0 auto 28px;line-height:1.65}
+.hero-meta{display:inline-flex;align-items:center;gap:18px;padding:10px 20px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:12.5px;color:var(--text-2);font-family:var(--mono)}
+.hero-meta b{color:var(--gold);font-weight:500}
+.hero-meta .dot{color:var(--text-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:32px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;color:var(--text-2);transition:all .18s;font-weight:500}
+.chip:hover{border-color:var(--gold);color:var(--gold-soft);background:var(--surface-2)}
+.main{max-width:1180px;margin:0 auto;padding:0 20px 180px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.section-title{font-family:var(--serif);font-size:26px;font-weight:600}
+.section-count{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.book{margin-bottom:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s}
+.book.open{border-color:var(--gold-dim)}
+.book-head{display:flex;align-items:center;gap:18px;padding:18px 20px;cursor:pointer;user-select:none;transition:background .18s}
+.book-head:hover{background:var(--surface-2)}
+.book-cover{width:72px;height:72px;border-radius:10px;flex-shrink:0;border:1px solid var(--border);overflow:hidden}
+.book-cover img{width:100%;height:100%;object-fit:cover}
+.book-info{flex:1;min-width:0}
+.book-code{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.12em;font-weight:500;margin-bottom:4px}
+.book-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;margin-bottom:3px}
+.book-sub{font-size:13px;color:var(--text-2);line-height:1.4}
+.book-toggle{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--text-2);transition:transform .3s,background .18s,color .18s}
+.book.open .book-toggle{transform:rotate(180deg);background:var(--gold-dim);color:var(--gold)}
+.book-body{display:none;border-top:1px solid var(--border);padding:8px}
+.book.open .book-body{display:block}
+.chapter{display:grid;grid-template-columns:180px 1fr;gap:18px;padding:16px;border-radius:10px;transition:background .18s;position:relative}
+.chapter:hover{background:var(--surface-2)}
+.chapter.playing{background:var(--surface-2)}
+.chapter.playing::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:var(--jade);border-radius:0 3px 3px 0}
+.chapter-thumb{width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--border);position:relative;cursor:pointer}
+.chapter-thumb img{width:100%;height:100%;object-fit:cover}
+.chapter-thumb .overlay{position:absolute;inset:0;background:rgba(13,17,23,.55);display:grid;place-items:center;opacity:0;transition:opacity .18s}
+.chapter-thumb:hover .overlay{opacity:1}
+.chapter-thumb .play-glyph{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0d1117;display:grid;place-items:center}
+.chapter-body{min-width:0}
+.chapter-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.chapter-code{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.1em;padding:2px 8px;background:var(--gold-dim);border-radius:5px}
+.chapter-duration{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.chapter-title{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.chapter-resumen{font-size:13.5px;color:var(--text-2);line-height:1.55;margin-bottom:12px}
+.chapter-resena{font-size:13.5px;color:var(--text-2);line-height:1.65;display:none;margin-bottom:12px;padding:12px 14px;background:var(--bg);border-radius:8px;border-left:2px solid var(--gold)}
+.chapter-resena.open{display:block}
+.chapter-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chapter-hashtags{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.tag{font-size:11px;color:var(--blue);font-family:var(--mono);cursor:pointer;transition:color .15s;padding:2px 6px;border-radius:4px}
+.tag:hover{color:var(--gold-soft);background:var(--gold-dim)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:500;transition:all .18s;border:1px solid transparent}
+.btn-ghost{background:var(--surface-2);border-color:var(--border);color:var(--text-2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-primary{background:var(--gold);color:#0d1117;font-weight:600}
+.btn-primary:hover{background:var(--gold-soft)}
+.btn svg{width:14px;height:14px}
+.search-panel{display:none;margin-top:24px}
+.search-panel.active{display:block}
+.search-intro{padding:16px 20px;margin-bottom:20px;background:linear-gradient(135deg,var(--gold-dim),transparent);border:1px solid var(--gold-dim);border-radius:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.search-intro-icon{width:36px;height:36px;border-radius:8px;background:var(--gold);color:#0d1117;display:grid;place-items:center;flex-shrink:0}
+.search-intro-text{flex:1;min-width:200px}
+.search-intro-title{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px}
+.search-intro-sub{font-size:13px;color:var(--text-2)}
+.search-results{display:flex;flex-direction:column;gap:4px}
+.search-result{display:grid;grid-template-columns:56px 1fr auto;gap:14px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);align-items:center;transition:all .18s}
+.search-result:hover{border-color:var(--gold-dim);background:var(--surface-2)}
+.search-result-rank{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--gold-dim);text-align:center}
+.search-result-body{min-width:0}
+.search-result-code{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.1em;margin-bottom:2px}
+.search-result-title{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.25;margin-bottom:3px}
+.search-result-resumen{font-size:12.5px;color:var(--text-2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search-result-matches{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.match-pill{font-size:10px;font-family:var(--mono);padding:2px 6px;background:var(--gold-dim);color:var(--gold-soft);border-radius:4px}
+.search-result-play{width:42px;height:42px;border-radius:50%;background:var(--surface-3);color:var(--text-2);display:grid;place-items:center;transition:all .18s}
+.search-result-play:hover{background:var(--gold);color:#0d1117}
+.search-empty{text-align:center;padding:60px 20px;color:var(--text-3);font-size:14px}
+.search-empty-icon{font-family:var(--serif);font-size:48px;color:var(--gold-dim);margin-bottom:12px}
+.player{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:1148px;margin:0 auto;background:rgba(22,27,34,.94);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);transform:translateY(120%);transition:transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.player.active{transform:translateY(0)}
+.player-progress{height:3px;background:var(--surface-3);cursor:pointer}
+.player-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .1s linear}
+.player-inner{padding:12px 16px;display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.player-thumb{width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+.player-thumb img{width:100%;height:100%;object-fit:cover}
+.player-info{min-width:0}
+.player-code{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.1em;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.player-code .demo-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--surface-3);color:var(--text-3)}
+.player-title{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.2;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-book{font-size:11.5px;color:var(--text-3)}
+.player-controls{display:flex;align-items:center;gap:6px}
+.pbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);transition:all .18s}
+.pbtn:hover{background:var(--surface-3);color:var(--text)}
+.pbtn-main{width:44px;height:44px;background:var(--gold);color:#0d1117}
+.pbtn-main:hover{background:var(--gold-soft);transform:scale(1.05)}
+.player-queue-btn{position:relative}
+.player-queue-btn .qcount{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;background:var(--gold);color:#0d1117;font-size:9px;font-weight:700;border-radius:8px;display:grid;place-items:center;font-family:var(--mono)}
+.player-queue{border-top:1px solid var(--border);max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.22,1,.36,1)}
+.player-queue.open{max-height:320px;overflow-y:auto}
+.queue-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+.queue-item{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:13px;cursor:pointer;transition:background .15s}
+.queue-item:hover{background:var(--surface-2)}
+.queue-item.current{background:var(--gold-dim);color:var(--gold-soft)}
+.queue-item-num{font-family:var(--mono);font-size:11px;color:var(--text-3);width:24px;text-align:center}
+.queue-item-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-item-code{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+/* STUDY PANEL */
+.study-panel{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;opacity:0;transition:opacity .25s}
+.study-panel.active{display:flex;opacity:1}
+body.study-open .player{display:none}
+body.study-open{overflow:hidden}
+.study-header{padding:16px 24px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--surface-2),var(--surface));display:flex;align-items:center;gap:16px;flex-shrink:0}
+.study-header-info{flex:1;min-width:0}
+.study-code{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.14em;font-weight:500;margin-bottom:4px}
+.study-title{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.study-book{font-size:12px;color:var(--text-2);margin-top:2px}
+.study-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);transition:all .18s}
+.study-close:hover{background:var(--surface-3);color:var(--text)}
+.study-body{flex:1;display:grid;grid-template-columns:1fr 380px;overflow:hidden}
+.study-text{overflow-y:auto;padding:32px 40px 60px;scroll-behavior:smooth;border-right:1px solid var(--border)}
+.study-para{font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--text);margin-bottom:18px;padding:10px 14px;border-radius:8px;cursor:pointer;transition:all .25s;border-left:3px solid transparent;position:relative}
+.study-para:hover{background:var(--surface-2)}
+.study-para.active{background:var(--gold-dim);border-left-color:var(--gold);padding-left:16px;margin-left:-16px}
+.study-para.active::before{content:"";position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:studyPulse 1.5s infinite}
+@keyframes studyPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.study-empty{padding:60px 30px;text-align:center;color:var(--text-3);font-size:14px;line-height:1.7}
+.study-empty-icon{font-size:44px;margin-bottom:16px;opacity:.5}
+.study-empty b{color:var(--gold-soft)}
+.study-loadbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:10px;background:var(--gold);color:#0d1117;font-weight:600;font-size:14px;cursor:pointer;border:0}
+.study-loadbtn:hover{background:var(--gold-soft)}
+.study-side{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;background:var(--surface)}
+.study-player-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;position:sticky;top:0;z-index:5}
+.study-player-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.study-playbtn{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#0d1117;display:grid;place-items:center;flex-shrink:0}
+.study-playbtn:hover{background:var(--gold-soft)}
+.study-time{font-family:var(--mono);font-size:13px;color:var(--text-2)}
+.study-time b{color:var(--gold);font-weight:500}
+.study-time-sep{color:var(--text-3);margin:0 4px}
+.study-progress{height:4px;background:var(--surface-3);border-radius:2px;cursor:pointer;margin-bottom:10px}
+.study-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:2px;width:0%}
+.study-hint{font-size:11px;color:var(--text-3);text-align:center;font-family:var(--mono);letter-spacing:.03em}
+.study-captures-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column;flex:1;min-height:200px}
+.study-captures-head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.study-captures-title{font-family:var(--serif);font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.study-captures-count{font-family:var(--mono);font-size:10.5px;color:var(--gold);background:var(--gold-dim);padding:2px 7px;border-radius:10px;font-weight:500}
+.study-captures-actions{display:flex;gap:4px}
+.study-cap-btn{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--text-2)}
+.study-cap-btn:hover{background:var(--surface-3);color:var(--text)}
+.study-cap-btn.danger:hover{background:var(--danger);color:#fff}
+.study-captures-list{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 320px)}
+.study-capture{background:var(--surface);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px}
+.study-capture:hover{background:var(--surface-3)}
+.study-capture-text{font-family:var(--serif);font-size:13.5px;line-height:1.45;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.study-capture-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.study-capture-time{font-family:var(--mono);font-size:10.5px;color:var(--gold);padding:2px 6px;border-radius:4px;background:var(--gold-dim);cursor:pointer}
+.study-capture-time:hover{background:var(--gold);color:#0d1117}
+.study-capture-remove{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;color:var(--text-3);font-size:15px}
+.study-capture-remove:hover{background:var(--danger);color:#fff}
+.study-captures-empty{padding:36px 16px;text-align:center;color:var(--text-3);font-size:12.5px;line-height:1.6}
+.study-sel-hint{position:fixed;z-index:120;background:var(--gold);color:#0d1117;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600;box-shadow:0 6px 24px rgba(212,160,23,.5);display:none;cursor:pointer;border:0}
+.study-sel-hint.show{display:block}
+.study-flash{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0d1117;padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;z-index:130;box-shadow:0 8px 30px rgba(212,160,23,.5);animation:studyFlashIn .3s ease-out}
+@keyframes studyFlashIn{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@media (max-width:960px){
+  .study-body{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .study-text{padding:20px 18px 40px;border-right:0;border-bottom:1px solid var(--border)}
+  .study-para{font-size:17px;padding:8px 12px}
+  .study-side{padding:12px;max-height:42vh;gap:12px}
+  .study-player-card{position:static}
+  .study-header{padding:12px 16px}
+  .study-title{font-size:18px}
+  .study-captures-list{max-height:30vh}
+}
+@media (max-width:720px){
+  .header-inner{padding:12px 16px;gap:12px}
+  .brand-tag{display:none}
+  .hero{padding:44px 16px 32px}
+  .main{padding:0 16px 220px}
+  .book-head{padding:14px;gap:12px}
+  .book-cover{width:56px;height:56px}
+  .book-title{font-size:18px}
+  .book-sub{font-size:12px}
+  .chapter{grid-template-columns:1fr;gap:12px;padding:12px}
+  .chapter-thumb{max-width:200px}
+  .chapter-title{font-size:17px}
+  .search-result{grid-template-columns:1fr auto;gap:10px}
+  .search-result-rank{display:none}
+  .player{left:8px;right:8px;bottom:8px;border-radius:12px}
+  .player-inner{padding:10px 12px;gap:10px;grid-template-columns:44px 1fr auto}
+  .player-thumb{width:44px;height:44px}
+  .player-title{font-size:14px}
+  .pbtn{width:32px;height:32px}
+  .pbtn-main{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">स</div>
+      <div>
+        <div class="brand-name">Sant Mat Shabd</div>
+        <div class="brand-tag">Fábrica de Horizontes</div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Busca por tema: amor, muerte, maestro, karma…" autocomplete="off">
+      <button class="search-clear" id="searchClear" aria-label="Limpiar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hazur Maharaj Sawan Singh Ji · Filosofía de los Maestros</div>
+    <h1 class="hero-title"> Resumen de la obra completa,<br><em> Fábrica </em> de Horizontes </h1>
+    <p class="hero-sub">Cuatro libros, treinta audios, una sola pregunta de fondo. Escribe tres o cuatro palabras y la Fábrica de Horizontes teje una cola correlativa.</p>
+    <div class="hero-meta">
+      <span><b>4</b> libros</span><span class="dot">·</span><span><b>27</b> temas</span><span class="dot">·</span><span><b>30</b> audios</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<main class="main">
+  <section class="search-panel" id="searchPanel">
+    <div class="search-intro">
+      <div class="search-intro-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <div class="search-intro-text">
+        <div class="search-intro-title" id="searchIntroTitle">Correlación temática</div>
+        <div class="search-intro-sub" id="searchIntroSub"></div>
+      </div>
+      <button class="btn btn-primary" id="playAllQueue"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Reproducir esta cola</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </section>
+
+  <section id="catalogSection">
+    <div class="section-head">
+      <h2 class="section-title">Catálogo jerárquico</h2>
+      <div class="section-count" id="catalogCount"></div>
+    </div>
+    <div id="booksContainer"></div>
+  </section>
+</main>
+
+<div class="player" id="player">
+  <div class="player-progress" id="playerProgress"><div class="player-progress-fill" id="playerProgressFill"></div></div>
+  <div class="player-inner">
+    <div class="player-thumb" id="playerThumb"></div>
+    <div class="player-info">
+      <div class="player-code" id="playerCode"></div>
+      <div class="player-title" id="playerTitle">—</div>
+      <div class="player-book" id="playerBook"></div>
+    </div>
+    <div class="player-controls">
+      <button class="pbtn" id="btnPrev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="pbtn pbtn-main" id="btnPlay" aria-label="Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="pbtn" id="btnNext" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
+      <button class="pbtn" id="btnStudy" title="Modo Estudio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
+      <button class="pbtn player-queue-btn" id="btnQueue" title="Cola"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13M3 12h13M3 18h9"/><circle cx="19" cy="16" r="2"/><path d="M21 8v8"/></svg><span class="qcount" id="qCount">0</span></button>
+    </div>
+  </div>
+  <div class="player-queue" id="playerQueue">
+    <div class="queue-head"><span>Cola de reproducción</span><span id="queueInfo"></span></div>
+    <div id="queueList"></div>
+  </div>
+</div>
+
+<!-- STUDY PANEL -->
+<div class="study-panel" id="studyPanel">
+  <div class="study-header">
+    <div class="study-header-info">
+      <div class="study-code" id="studyCode">—</div>
+      <div class="study-title" id="studyTitle">—</div>
+      <div class="study-book" id="studyBook"></div>
+    </div>
+    <button class="study-close" id="studyClose" title="Cerrar (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="study-body">
+    <div class="study-text" id="studyText"></div>
+    <aside class="study-side">
+      <div class="study-player-card">
+        <div class="study-player-row">
+          <button class="study-playbtn" id="studyPlayBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="studyPlayIcon"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="study-time"><b id="studyCurTime">0:00</b><span class="study-time-sep">/</span><span id="studyTotTime">0:00</span></div>
+        </div>
+        <div class="study-progress" id="studyProgress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
+        <div class="study-hint">Click en un párrafo → salta el audio a ese punto</div>
+      </div>
+      <div class="study-captures-card">
+        <div class="study-captures-head">
+          <div class="study-captures-title"><span>⭐ Capturas</span><span class="study-captures-count" id="studyCapturesCount">0</span></div>
+          <div class="study-captures-actions">
+            <button class="study-cap-btn" id="studyExportBtn" title="Exportar JSON"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+            <button class="study-cap-btn" id="studyImportBtn" title="Importar JSON"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></button>
+            <button class="study-cap-btn danger" id="studyClearBtn" title="Limpiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+          </div>
+        </div>
+        <div class="study-captures-list" id="studyCapturesList"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="txtLoader" accept=".txt" multiple style="display:none">
+<input type="file" id="importFile" accept=".json" style="display:none">
+
+<script>
+// ============================================================
+// MANIFEST — Los 30 capítulos con metadata completa
+// ============================================================
+const BOOKS = [
+  {id:"fm1",code:"FM1",title:"Libro 1 — Los fundamentos del buscador",subtitle:"El objetivo, la creación, el karma y la necesidad del Maestro",chapters:[
+    {code:"FM1-01",title:"El objetivo de un buscador",duration:"12:33",durationSec:753,audio:"audio/01-FM1-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","santmat","verdad","fe","sawansingh"],resumen:"Antes de cualquier práctica, la pregunta que sostiene todo: qué es Dios, si existe de verdad, y cuál es el poder que anima el universo.",resena:"El capítulo no pide fe, pide honestidad con la pregunta. Quien busca en serio no se conforma con una respuesta heredada."},
+    {code:"FM1-02",title:"La estructura de la creación",duration:"11:29",durationSec:689,audio:"audio/02-FM1-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","creacion","brahmand","kal","alma"],resumen:"El mapa del universo tal como lo traza el Sant Mat: Pinda, Brahmand, Sach Desh. Y en medio, los cuerpos físico, astral, causal y la mente.",resena:"Las tres regiones inferiores son de Kal. La zona de oscuridad entre Daswan Dwar y la siguiente solo se cruza con ayuda del maestro."},
+    {code:"FM1-03",title:"Karma y transmigración",duration:"19:48",durationSec:1188,audio:"audio/03-FM1-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","karma","reencarnacion","alma","maya"],resumen:"Por qué el alma está aquí. Cómo se forma el karma, quién lleva la cuenta y por qué la rueda no se detiene sola.",resena:"La salida no es hacer más mérito, porque el mérito también ata. Es cortar la causa."},
+    {code:"FM1-04",title:"La necesidad de espiritualidad",duration:"11:36",durationSec:696,audio:"audio/04-FM1-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","dolor","devocion","alma","verdad"],resumen:"El diagnóstico del mundo sin adornos: tormento, ansiedad y tensión. La bancarrota espiritual de una época.",resena:"La espiritualidad no es un lujo de gente devota, es la única necesidad que, si no se atiende, ninguna otra compensa."},
+    {code:"FM1-05",title:"La necesidad de un maestro viviente",duration:"40:29",durationSec:2429,audio:"audio/05-FM1-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","maestroviviente","santguru","iniciacion","shabd"],resumen:"El capítulo más largo del libro, y el que sostiene la serie entera: sin conexión directa y viva, el alma no recibe nada.",resena:"El Shabd no se lee, se recibe. Un libro explica, un maestro transmite."},
+    {code:"FM1-06",title:"Sant Mat, la ciencia espiritual",duration:"24:27",durationSec:1467,audio:"audio/06-FM1-06.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","santmat","suratshabdyoga","shabd","meditacion"],resumen:"Sant Mat es otro nombre del Surat Shabd Yoga. Una práctica, no una creencia, con su método, sus etapas y su comprobación.",resena:"La llama ciencia porque se puede probar por dentro."}
+  ]},
+  {id:"fm2",code:"FM2",title:"Libro 2 — El mundo y el deseo",subtitle:"La casa que no es casa, la acción que no ata, el verbo que cuida y el amor que libera",chapters:[
+    {code:"FM2-01",title:"El mundo no es nuestro hogar",duration:"17:50",durationSec:1070,audio:"audio/07-FM2-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","maya","dolor","alma","verdad"],resumen:"Este universo es inestable y perecedero. No hay estabilidad en ninguna de sus partes, y por eso no se puede llamar hogar a lo que se deshace.",resena:"Quien pone su casa en lo que cambia, vive con miedo. El capítulo no propone huir del mundo, propone dejar de pedirle lo que no puede dar."},
+    {code:"FM2-02",title:"Acción sin deseo",duration:"17:41",durationSec:1061,audio:"audio/08-FM2-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","karma","deseo","ego","seva"],resumen:"El deseo no es el querer cosas, sino la fuerza que se agarra al resultado. El capítulo separa el acto de su fruto.",resena:"La salida no es no hacer nada, es hacer sin quedar preso de lo que venga después."},
+    {code:"FM2-03",title:"No injuriar los sentimientos de los demás",duration:"29:20",durationSec:1760,audio:"audio/09-FM2-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","dolor","ego","servicio","conciencia"],resumen:"La regla más concreta del libro, y la más difícil: abstenerse de herir los sentimientos ajenos, y hacerlo no por educación sino por comprensión.",resena:"El que hiere, hiere primero en sí mismo."},
+    {code:"FM2-04",title:"Amor",duration:"38:01",durationSec:2281,audio:"audio/10-FM2-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","amor","devocion","anhelo","alma"],resumen:"El amor no se puede describir con palabras, porque su naturaleza y su grandeza no caben en ellas.",resena:"El camino entero termina en esto y no en una técnica."}
+  ]},
+  {id:"fm3",code:"FM3",title:"Libro 3 — Práctica y muerte",subtitle:"Las virtudes, la meditación, el morir en vida y las etapas del amor",chapters:[
+    {code:"FM3-01",title:"Las virtudes",duration:"39:40",durationSec:2380,audio:"audio/11-FM3-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","devocion","servicio","ego","alma"],resumen:"No se trata de portarse bien: se trata de parecerse, porque solo lo semejante reconoce.",resena:"Antes de meditar hay que ser alguien capaz de sostener lo que la meditación abre."},
+    {code:"FM3-02a",title:"La meditación (parte 1 de 2)",duration:"30:11",durationSec:1811,audio:"audio/12-FM3-02a.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","dhyan","conciencia"],resumen:"El capítulo más práctico de los cuatro libros: el día tiene 24 horas, hay que dedicar 2.5 a la meditación.",resena:"Viene en dos archivos porque es largo. Mismo capítulo: la reseña es esta para las dos partes."},
+    {code:"FM3-02b",title:"La meditación (parte 2 de 2)",duration:"26:51",durationSec:1611,audio:"audio/13-FM3-02b.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","servicio","conciencia"],resumen:"Cómo meditar cuando no se puede dejar de trabajar. Renunciar al uso manual de las cuentas y girarlas solo con la mente.",resena:"Convierte la meditación en algo que cabe en un día corriente."},
+    {code:"FM3-03",title:"La muerte y el morir en vida",duration:"15:54",durationSec:954,audio:"audio/14-FM3-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","muerte","alma","liberacion","meditacion"],resumen:"No habla de la muerte como final sino como puerta, y de ahí saca la práctica: morir en vida.",resena:"El que aprende a morir en vida deja de temerle a la muerte."},
+    {code:"FM3-04",title:"Las etapas del amor",duration:"12:11",durationSec:731,audio:"audio/15-FM3-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","amor","anhelo","deseo","devocion"],resumen:"Cómo el deseo se va purificando por etapas, desde el querer hasta el anhelo, y qué se deja en cada una.",resena:"No hay atajo: el amor no salta etapas, las atraviesa."},
+    {code:"FM3-05",title:"Un amante",duration:"14:43",durationSec:883,audio:"audio/16-FM3-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","amor","devocion","discipulo","alma"],resumen:"La figura que resume todo: el amante. La condición del adorador común es mejor que la del apegado al mundo.",resena:"Distingue al que cumple del que ama, y deja claro cuál de los dos llega."}
+  ]},
+  {id:"fm4",code:"FM4",title:"Libro 4 — El Señor y el Maestro",subtitle:"El Shabd, el Sat Guru, la protección, la oración, el satsang y la devoción",chapters:[
+    {code:"FM4-01",title:"El Señor",duration:"34:05",durationSec:2045,audio:"audio/17-FM4-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","satpurush","verdad","poder","alma"],resumen:"Qué es el Señor, cómo se manifiesta en lo que se ve y por qué no se puede conocer con la inteligencia sola.",resena:"El cimiento de los otros once. Sin esta pregunta bien puesta, lo que sigue se vuelve doctrina."},
+    {code:"FM4-02",title:"La corriente del sonido o Shabd",duration:"49:35",durationSec:2975,audio:"audio/18-FM4-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","shabd","naam","creacion","alma"],resumen:"Shabd crea, sostiene y gobierna, y es también la puerta por donde el alma vuelve.",resena:"El capítulo más largo del libro, y el corazón de la serie entera."},
+    {code:"FM4-03a",title:"El maestro o Sat Guru (parte 1 de 2)",duration:"29:17",durationSec:1757,audio:"audio/19-FM4-03a.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","santguru","discipulo","verdad"],resumen:"Qué entendemos por gurú y quién es el gurú. Hay muchos que enseñan y pocos que han llegado.",resena:"La primera mitad pone el criterio: qué distingue al Sat Guru del que solo sabe."},
+    {code:"FM4-03b",title:"El maestro o Sat Guru (parte 2 de 2)",duration:"26:11",durationSec:1571,audio:"audio/20-FM4-03b.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","kal","maya","liberacion"],resumen:"Para qué sirve: el maestro saca al alma de la prisión de Kal y del engaño de Maya, y la une con el Señor.",resena:"El asistente social que lleva leche a los presos hace una buena obra, pero no los saca de la cárcel. Esa diferencia es todo el capítulo."},
+    {code:"FM4-04",title:"La protección del maestro",duration:"30:52",durationSec:1852,audio:"audio/21-FM4-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","entrega","promesa","ego"],resumen:"Subordinar la voluntad propia a la del maestro y entregarse.",resena:"La protección no es que nada malo te pase, es que nada te separa."},
+    {code:"FM4-05",title:"La voluntad del Señor y el libre albedrío",duration:"20:40",durationSec:1240,audio:"audio/22-FM4-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","karma","tiempo","verdad","alma"],resumen:"Si Dios lo puede todo, qué queda de lo que decido yo.",resena:"El albedrío existe dentro de la voluntad, y usarlo bien es lo único que está en nuestras manos."},
+    {code:"FM4-06a",title:"La oración (parte 1 de 2)",duration:"30:08",durationSec:1808,audio:"audio/23-FM4-06a.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","duda","devocion"],resumen:"El materialista ve la vida como una máquina movida por fuerzas ciegas: desde ahí, la oración no tiene a quién dirigirse.",resena:"La primera mitad desmonta la objeción y pone las condiciones."},
+    {code:"FM4-06b",title:"La oración (parte 2 de 2)",duration:"29:01",durationSec:1741,audio:"audio/24-FM4-06b.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","devocion","verdad"],resumen:"Si la oración es sincera y se desea de corazón, el Señor la oye y la atiende.",resena:"Cierra con la diferencia entre pedir y orar."},
+    {code:"FM4-07",title:"Satsang",duration:"10:05",durationSec:605,audio:"audio/25-FM4-07.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","satsang","santmat","discipulo","verdad"],resumen:"Sat es verdad y sang es compañía. La verdad mora en los santos y en sus reuniones.",resena:"La compañía no es un consejo, es un método."},
+    {code:"FM4-08",title:"Servicio",duration:"16:14",durationSec:974,audio:"audio/26-FM4-08.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","seva","servicio","ego","devocion"],resumen:"Servir al maestro, servir a los suyos, servir sin esperar.",resena:"El servicio que se cobra ya no es servicio."},
+    {code:"FM4-09",title:"La devoción",duration:"35:24",durationSec:2124,audio:"audio/27-FM4-09.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","devocion","amor","anhelo","alma"],resumen:"La devoción no hay que fabricarla: ya está, hay que descubrir hacia dónde apunta.",resena:"Temor, afecto y anhelo son sus formas."},
+    {code:"FM4-10",title:"Temor, afecto y adoración",duration:"12:55",durationSec:775,audio:"audio/28-FM4-10.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","miedo","amor","devocion","deseo"],resumen:"El temor, que parece lo contrario de la devoción, también puede ser su puerta.",resena:"De ahí pasa al afecto y a la adoración, que son el mismo impulso ya limpio."},
+    {code:"FM4-11",title:"Anhelo intenso",duration:"16:27",durationSec:987,audio:"audio/29-FM4-11.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","anhelo","amor","deseo","devocion"],resumen:"Viraj, anhelo intenso, es el estado de amor activo. El amante no quiere perder de vista al amado ni por un momento.",resena:"Uno acerca, el otro ata."},
+    {code:"FM4-12",title:"Los resultados del amor",duration:"27:26",durationSec:1646,audio:"audio/30-FM4-12.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","amor","devocion","alma","liberacion"],resumen:"San Juan viejo, incapaz de andar, repetía solo una frase: amaos los unos a los otros.",resena:"El final de la Filosofía y el resumen de la obra entera."}
+  ]}
+];
+
+const ALL = [];
+BOOKS.forEach(b => b.chapters.forEach(c => ALL.push({...c, bookId:b.id, bookTitle:b.title, bookCode:b.code})));
+
+// ============================================================
+// TEXTS — Cargados desde localStorage o desde los .txt
+// ============================================================
+const TEXT_STORAGE_KEY = 'sant-mat-texts-v1';
+const CAPTURE_STORAGE_KEY = 'sant-mat-captures-v1';
+
+let TEXTS = {};
+try {
+  const stored = localStorage.getItem(TEXT_STORAGE_KEY);
+  if (stored) TEXTS = JSON.parse(stored);
+} catch(e) {}
+
+function saveTexts() {
+  try {
+    localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(TEXTS));
+  } catch(e) { console.warn('No se pudo guardar el texto (localStorage lleno):', e); }
+}
+
+// Mapeo de libro → códigos de capítulo en orden
+const BOOK_MAP = {
+  'libro1': ['FM1-01','FM1-02','FM1-03','FM1-04','FM1-05','FM1-06'],
+  'libro2': ['FM2-01','FM2-02','FM2-03','FM2-04'],
+  'libro3': ['FM3-01','FM3-02a','FM3-03','FM3-04','FM3-05'],
+  'libro4': ['FM4-01','FM4-02','FM4-03a','FM4-04','FM4-05','FM4-06a','FM4-07','FM4-08','FM4-09','FM4-10','FM4-11','FM4-12']
+};
+
+function splitChapters(text) {
+  // Dividir por línea que empieza con "CAPÍTULO"
+  const parts = text.split(/^CAPÍTULO\b[^\n]*\n/gm);
+  return parts.slice(1).map(p => {
+    const lines = p.split(/\n/);
+    // Buscar la primera línea con texto normal (no todo mayúsculas = título)
+    let start = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (/[a-záéíóúñü]/.test(lines[i])) { start = i; break; }
+    }
+    return lines.slice(start).join('\n').trim();
+  });
+}
+
+function parseParagraphs(text) {
+  // Primero intentar por bloques (líneas en blanco)
+  let paras = text.split(/\n\s*\n+/).map(b => b.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // Si salen pocos párrafos, intentar por línea
+  if (paras.length < 5) {
+    paras = text.split(/\n/).map(l => l.trim()).filter(Boolean);
+  }
+  // Filtrar números de página sueltos
+  paras = paras.filter(p => !/^\d{1,4}$/.test(p));
+  // Filtrar muy cortos
+  paras = paras.filter(p => p.length >= 20);
+  return paras;
+}
+
+async function loadTxtFiles(files) {
+  let loaded = 0, total = 0;
+  for (const file of files) {
+    const text = await file.text();
+    const base = file.name.toLowerCase().replace('.txt', '').replace(/[^a-z0-9]/g, '');
+    // Detectar a qué libro pertenece
+    let bookKey = null;
+    for (const k of Object.keys(BOOK_MAP)) {
+      const n = k.replace('libro', '');
+      if (base.includes(k) || base === n || base === 'book' + n || base.includes('libro' + n)) {
+        bookKey = k; break;
+      }
+    }
+    if (!bookKey) {
+      console.warn('No se reconoció el libro:', file.name);
+      continue;
+    }
+    const chapters = splitChapters(text);
+    const codes = BOOK_MAP[bookKey];
+    chapters.forEach((chapText, i) => {
+      if (codes[i]) {
+        TEXTS[codes[i]] = parseParagraphs(chapText);
+        loaded++;
+      }
+      total++;
+    });
+  }
+  // Duplicar a/b
+  if (TEXTS['FM3-02a']) TEXTS['FM3-02b'] = TEXTS['FM3-02a'];
+  if (TEXTS['FM4-03a']) TEXTS['FM4-03b'] = TEXTS['FM4-03a'];
+  if (TEXTS['FM4-06a']) TEXTS['FM4-06b'] = TEXTS['FM4-06a'];
+
+  saveTexts();
+  return { loaded, total };
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  query:'', results:[], current:null, queue:[], queueIndex:-1,
+  isPlaying:false, isDemo:false, demoTime:0, demoDuration:0, demoTimer:null
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const normalize = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const parseDuration = str => { if(!str||str==='—') return 0; const [m,s]=str.split(':').map(Number); return (m||0)*60+(s||0); };
+const fmtTime = sec => { sec=Math.max(0,Math.floor(sec)); return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
+
+// ============================================================
+// IMAGEN PLACEHOLDER (SVG)
+// ============================================================
+function makeCover(code, big=false){
+  const w = big?1600:1200, h = big?900:675;
+  const gsize = big?260:160;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'><defs><radialGradient id='bg' cx='50%' cy='45%' r='75%'><stop offset='0%' stop-color='#1e2833'/><stop offset='100%' stop-color='#0d1117'/></radialGradient></defs><rect width='${w}' height='${h}' fill='url(#bg)'/><circle cx='${w/2}' cy='${h*0.45}' r='${big?220:140}' fill='none' stroke='#d4a017' stroke-opacity='0.12' stroke-width='1'/><circle cx='${w/2}' cy='${h*0.45}' r='${big?150:95}' fill='none' stroke='#d4a017' stroke-opacity='0.22' stroke-width='1'/><text x='${w/2}' y='${h*0.45+gsize*0.34}' text-anchor='middle' font-family='Georgia,serif' font-size='${gsize}' fill='#d4a017' fill-opacity='0.65'>◉</text><rect x='40' y='40' width='${w-80}' height='${h-80}' fill='none' stroke='#d4a017' stroke-opacity='0.18' stroke-width='1'/><text x='60' y='${h-48}' font-family='monospace' font-size='${big?42:26}' fill='#d4a017' fill-opacity='0.7' letter-spacing='2'>${code}</text><text x='${w-60}' y='${h-48}' text-anchor='end' font-family='monospace' font-size='${big?22:14}' fill='#d4a017' fill-opacity='0.35' letter-spacing='3'>SANT MAT SHABD</text></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+
+// ============================================================
+// CHIPS
+// ============================================================
+const CHIPS = [
+  {label:'#amor',q:'amor'},{label:'#shabd',q:'shabd'},{label:'#karma',q:'karma'},
+  {label:'#maestro viviente',q:'maestro viviente'},{label:'#muerte',q:'muerte'},
+  {label:'#meditación',q:'meditacion'},{label:'#oración',q:'oracion'},
+  {label:'#servicio',q:'servicio seva'},{label:'#devoción',q:'devocion'},
+  {label:'#satsang',q:'satsang'},{label:'#creación',q:'creacion'},
+  {label:'#alma',q:'alma'},{label:'#maya',q:'maya'},{label:'#verdad',q:'verdad'}
+];
+
+function renderChips(){
+  const el = $('#chips');
+  el.innerHTML = CHIPS.map(c => `<button class="chip" data-q="${c.q}">${c.label}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+    $('#searchInput').value = btn.dataset.q;
+    performSearch(btn.dataset.q);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+
+// ============================================================
+// CATALOG
+// ============================================================
+function renderCatalog(){
+  const container = $('#booksContainer');
+  container.innerHTML = '';
+  BOOKS.forEach(book => {
+    const bookEl = document.createElement('div');
+    bookEl.className = 'book';
+    bookEl.dataset.book = book.id;
+    const cover = makeCover(book.code, true);
+    bookEl.innerHTML = `
+      <div class="book-head">
+        <div class="book-cover"><img src="${cover}" alt=""></div>
+        <div class="book-info">
+          <div class="book-code">${book.code}</div>
+          <div class="book-title">${book.title}</div>
+          <div class="book-sub">${book.subtitle}</div>
+        </div>
+        <div class="book-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="book-body"></div>
+    `;
+    const body = bookEl.querySelector('.book-body');
+    book.chapters.forEach(ch => body.appendChild(renderChapter(ch)));
+    bookEl.querySelector('.book-head').addEventListener('click', () => bookEl.classList.toggle('open'));
+    container.appendChild(bookEl);
+  });
+  $('#catalogCount').textContent = `${ALL.length} audios`;
+}
+
+function renderChapter(ch){
+  const el = document.createElement('div');
+  el.className = 'chapter';
+  el.dataset.code = ch.code;
+  const img = makeCover(ch.code);
+  el.innerHTML = `
+    <div class="chapter-thumb" data-play="${ch.code}">
+      <img src="${img}" alt="${ch.title}">
+      <div class="overlay"><div class="play-glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </div>
+    <div class="chapter-body">
+      <div class="chapter-meta">
+        <span class="chapter-code">${ch.code}</span>
+        <span class="chapter-duration">${ch.duration}</span>
+      </div>
+      <div class="chapter-title">${ch.title}</div>
+      <div class="chapter-resumen">${ch.resumen}</div>
+      <div class="chapter-resena">${ch.resena}</div>
+      <div class="chapter-actions">
+        <div class="chapter-hashtags">${ch.hashtags.map(t => `<span class="tag" data-tag="${t}">#${t}</span>`).join('')}</div>
+        <button class="btn btn-ghost" data-resena="${ch.code}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Reseña
+        </button>
+        <button class="btn btn-primary" data-play="${ch.code}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Escuchar
+        </button>
+        <button class="btn btn-ghost" data-study="${ch.code}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Estudiar
+        </button>
+      </div>
+    </div>
+  `;
+  el.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); playSingle(ch.code); }));
+  el.querySelector(`[data-resena="${ch.code}"]`).addEventListener('click', () => el.querySelector('.chapter-resena').classList.toggle('open'));
+  el.querySelectorAll('.tag').forEach(tag => tag.addEventListener('click', () => {
+    $('#searchInput').value = tag.dataset.tag;
+    performSearch(tag.dataset.tag);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  el.querySelector(`[data-study="${ch.code}"]`).addEventListener('click', e => {
+    e.stopPropagation();
+    openStudy(ch.code);
+  });
+  return el;
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function performSearch(query){
+  state.query = query.trim();
+  const q = normalize(state.query);
+  if(!q){ $('#searchPanel').classList.remove('active'); $('#catalogSection').style.display=''; state.results=[]; return; }
+  $('#catalogSection').style.display='none';
+  $('#searchPanel').classList.add('active');
+  const tokens = q.split(/\s+/).filter(t => t.length >= 2);
+  if(!tokens.length){ $('#searchResults').innerHTML=''; return; }
+
+  const scored = ALL.map(ch => {
+    let score = 0; const matched = new Set();
+    const tagsNorm = ch.hashtags.map(t => normalize(t));
+    const titleNorm = normalize(ch.title);
+    const textNorm = normalize(ch.resumen + ' ' + ch.resena);
+    tokens.forEach(tok => {
+      if(tagsNorm.some(t => t.includes(tok) || tok.includes(t))){ score += 5; matched.add(tok); }
+      if(titleNorm.includes(tok)){ score += 3; matched.add(tok); }
+      if(textNorm.includes(tok)){ score += 1; matched.add(tok); }
+    });
+    return { ch, score, matched:[...matched] };
+  }).filter(r => r.score > 0).sort((a,b) => b.score - a.score);
+
+  state.results = scored;
+  const n = scored.length;
+  $('#searchIntroTitle').textContent = tokens.length === 1 ? `Tema: «${tokens[0]}»` : `Correlación: ${tokens.map(t => `«${t}»`).join(' · ')}`;
+  $('#searchIntroSub').textContent = n === 0 ? 'Ningún capítulo coincide con esa combinación.' : `${n} capítulo${n===1?'':'s'} correlacionado${n===1?'':'s'} · ordenados por afinidad semántica`;
+  const resEl = $('#searchResults');
+
+  if(n === 0){
+    resEl.innerHTML = `<div class="search-empty"><div class="search-empty-icon">∅</div><div>Prueba con otras palabras: <b>amor</b>, <b>muerte</b>, <b>maestro</b>, <b>karma</b>, <b>shabd</b>, <b>devoción</b>…</div></div>`;
+    return;
+  }
+
+  resEl.innerHTML = scored.map((r, i) => {
+    const c = r.ch;
+    return `<div class="search-result" data-code="${c.code}"><div class="search-result-rank">${i+1}</div><div class="search-result-body"><div class="search-result-code">${c.code} · ${c.bookCode}</div><div class="search-result-title">${c.title}</div><div class="search-result-resumen">${c.resumen}</div><div class="search-result-matches">${r.matched.map(m => `<span class="match-pill">${m}</span>`).join('')}</div></div><button class="search-result-play" data-play="${c.code}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`;
+  }).join('');
+
+  resEl.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => playFromSearchResults(b.dataset.play)));
+}
+
+// ============================================================
+// PLAYER
+// ============================================================
+const audio = new Audio();
+audio.preload = 'metadata';
+
+function getChapter(code){ return ALL.find(c => c.code === code); }
+
+function playSingle(code){
+  const ch = getChapter(code); if(!ch) return;
+  state.queue = [ch]; state.queueIndex = 0;
+  loadCurrent(); openPlayer();
+}
+
+function playFromSearchResults(code){
+  if(state.results.length === 0){ playSingle(code); return; }
+  const q = state.results.map(r => r.ch);
+  const idx = q.findIndex(c => c.code === code);
+  state.queue = q; state.queueIndex = idx >= 0 ? idx : 0;
+  loadCurrent(); openPlayer();
+}
+
+function playAllSearchQueue(){
+  if(state.results.length === 0) return;
+  state.queue = state.results.map(r => r.ch); state.queueIndex = 0;
+  loadCurrent(); openPlayer();
+}
+
+function loadCurrent(){
+  const ch = state.queue[state.queueIndex]; if(!ch) return;
+  state.current = ch;
+  $('#playerCode').innerHTML = `${ch.code} <span class="demo-badge" id="demoBadge" style="display:none">modo demo</span>`;
+  $('#playerTitle').textContent = ch.title;
+  $('#playerBook').textContent = ch.bookTitle || '';
+  $('#playerThumb').innerHTML = `<img src="${makeCover(ch.code)}" alt="">`;
+  $('#playerProgressFill').style.width = '0%';
+
+  stopDemo();
+  state.isDemo = false;
+  audio.src = ch.audio;
+  audio.load();
+  audio.play().then(() => {
+    state.isPlaying = true;
+    updatePlayIcon();
+    markPlaying(ch.code);
+  }).catch(() => {
+    // Audio no disponible → modo demo
+    startDemo(ch);
+  });
+
+  renderQueue();
+  updatePlayingMarkers();
+  // Si el panel de estudio está abierto, actualizarlo
+  if($('#studyPanel').classList.contains('active')) loadStudyText();
+}
+
+function startDemo(ch){
+  state.isDemo = true;
+  state.isPlaying = true;
+  state.demoDuration = parseDuration(ch.duration) || 60;
+  state.demoTime = 0;
+  const badge = $('#demoBadge');
+  if(badge) badge.style.display = 'inline-block';
+  updatePlayIcon();
+  markPlaying(ch.code);
+  updatePlayingMarkers();
+  clearInterval(state.demoTimer);
+  state.demoTimer = setInterval(() => {
+    if(!state.isPlaying) return;
+    state.demoTime += 0.1;
+    const pct = Math.min(100, (state.demoTime / state.demoDuration) * 100);
+    $('#playerProgressFill').style.width = pct + '%';
+    if(state.demoTime >= state.demoDuration){ stopDemo(); nextTrack(); }
+  }, 100);
+}
+
+function stopDemo(){
+  state.isDemo = false;
+  clearInterval(state.demoTimer);
+  state.demoTimer = null;
+  state.demoTime = 0;
+}
+
+function updatePlayIcon(){
+  const icon = $('#playIcon');
+  icon.innerHTML = state.isPlaying ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+}
+
+function markPlaying(code){
+  $$('.chapter.playing').forEach(el => el.classList.remove('playing'));
+  const el = document.querySelector(`.chapter[data-code="${code}"]`);
+  if(el) el.classList.add('playing');
+}
+
+function updatePlayingMarkers(){
+  const currentCode = state.current?.code;
+  $$('.queue-item').forEach(el => el.classList.toggle('current', el.dataset.code === currentCode));
+}
+
+function togglePlay(){
+  if(!state.current) return;
+  if(state.isDemo){
+    state.isPlaying = !state.isPlaying;
+    updatePlayIcon();
+    return;
+  }
+  if(audio.paused){
+    audio.play().then(() => { state.isPlaying = true; updatePlayIcon(); }).catch(()=>{});
+  } else {
+    audio.pause();
+    state.isPlaying = false;
+    updatePlayIcon();
+  }
+}
+
+function nextTrack(){
+  if(state.queueIndex < state.queue.length - 1){
+    state.queueIndex++;
+    loadCurrent();
+  } else {
+    state.isPlaying = false;
+    updatePlayIcon();
+    stopDemo();
+  }
+}
+
+function prevTrack(){
+  if(state.queueIndex > 0){
+    state.queueIndex--;
+    loadCurrent();
+  }
+}
+
+function renderQueue(){
+  $('#qCount').textContent = state.queue.length;
+  $('#queueInfo').textContent = `${state.queueIndex + 1} / ${state.queue.length}`;
+  const list = $('#queueList');
+  list.innerHTML = state.queue.map((ch, i) => `
+    <div class="queue-item" data-idx="${i}" data-code="${ch.code}">
+      <div class="queue-item-num">${i+1}</div>
+      <div class="queue-item-title">${ch.title}</div>
+      <div class="queue-item-code">${ch.code}</div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.queue-item').forEach(el => el.addEventListener('click', () => {
+    state.queueIndex = Number(el.dataset.idx);
+    loadCurrent();
+  }));
+  updatePlayingMarkers();
+}
+
+function openPlayer(){ $('#player').classList.add('active'); }
+
+audio.addEventListener('timeupdate', () => {
+  if(state.isDemo) return;
+  if(audio.duration){
+    const pct = (audio.currentTime / audio.duration) * 100;
+    $('#playerProgressFill').style.width = pct + '%';
+  }
+});
+audio.addEventListener('ended', () => { if(state.isDemo) return; nextTrack(); });
+audio.addEventListener('error', () => {
+  if(state.isDemo) return;
+  if(state.current && !state.isDemo) startDemo(state.current);
+});
+
+// ============================================================
+// STUDY PANEL
+// ============================================================
+let studyTimings = [];
+let studyActiveIdx = -1;
+let studyLastCode = null;
+let userScrolled = false;
+let isAutoScrolling = false;
+let scrollCooldown = null;
+let captures = [];
+let clickInProgress = false;
+
+const panel = $('#studyPanel');
+const textEl = $('#studyText');
+const selHint = document.createElement('button');
+selHint.className = 'study-sel-hint';
+selHint.textContent = '⭐ Capturar';
+document.body.appendChild(selHint);
+
+try {
+  const stored = localStorage.getItem(CAPTURE_STORAGE_KEY);
+  if(stored) captures = JSON.parse(stored);
+} catch(e) {}
+
+function saveCaptures(){
+  try { localStorage.setItem(CAPTURE_STORAGE_KEY, JSON.stringify(captures)); } catch(e) {}
+}
+
+function openStudy(code){
+  if(!state.current || state.current.code !== code){
+    playSingle(code);
+  }
+  panel.classList.add('active');
+  document.body.classList.add('study-open');
+  loadStudyText();
+  renderCaptures();
+  updateStudyUI();
+}
+
+function closeStudy(){
+  panel.classList.remove('active');
+  document.body.classList.remove('study-open');
+  hideSelHint();
+}
+
+function computeTimings(paragraphs, durationSec){
+  const totalWords = paragraphs.reduce((s, p) => s + p.split(/\s+/).length, 0) || 1;
+  let cum = 0;
+  return paragraphs.map(p => {
+    const wc = p.split(/\s+/).length;
+    const start = (cum / totalWords) * durationSec;
+    cum += wc;
+    const end = (cum / totalWords) * durationSec;
+    return { start, end };
+  });
+}
+
+function findActiveParagraph(time){
+  for (let i = 0; i < studyTimings.length; i++) {
+    if(time >= studyTimings[i].start && time < studyTimings[i].end) return i;
+  }
+  return studyTimings.length - 1;
+}
+
+function getStudyCurrentTime(){
+  return state.isDemo ? state.demoTime : audio.currentTime;
+}
+function getStudyDuration(){
+  if(!state.current) return 0;
+  return parseDuration(state.current.duration) || 60;
+}
+
+function loadStudyText(){
+  const cur = state.current;
+  if(!cur) return;
+  studyLastCode = cur.code;
+  studyActiveIdx = -1;
+  userScrolled = false;
+
+  $('#studyCode').textContent = cur.code;
+  $('#studyTitle').textContent = cur.title;
+  $('#studyBook').textContent = cur.bookTitle || '';
+  $('#studyTotTime').textContent = fmtTime(getStudyDuration());
+
+  // Buscar texto (con fallback a/b)
+  let paragraphs = TEXTS[cur.code];
+  if(!paragraphs || paragraphs.length === 0){
+    // Intentar base code si es b
+    if(cur.code.endsWith('b')){
+      const baseCode = cur.code.slice(0, -1) + 'a';
+      paragraphs = TEXTS[baseCode];
+    }
+  }
+
+  textEl.innerHTML = '';
+
+  if(!paragraphs || paragraphs.length === 0){
+    textEl.innerHTML = `
+      <div class="study-empty">
+        <div class="study-empty-icon">📖</div>
+        <div>El texto de este capítulo aún no está cargado.</div>
+        <div style="margin-top:12px;color:var(--text-2)">Carga tus archivos <b>.txt</b> de los 4 libros para activar el estudio completo.</div>
+        <button class="study-loadbtn" id="studyLoadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Cargar textos (.txt)
+        </button>
+        <div style="margin-top:20px;font-size:12px;color:var(--text-3)">
+          Nombres esperados: <b>libro1.txt</b>, <b>libro2.txt</b>, <b>libro3.txt</b>, <b>libro4.txt</b>
+        </div>
+      </div>
+    `;
+    $('#studyLoadBtn')?.addEventListener('click', () => $('#txtLoader').click());
+    studyTimings = [];
+    return;
+  }
+
+  studyTimings = computeTimings(paragraphs, getStudyDuration());
+  paragraphs.forEach((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'study-para';
+    el.dataset.idx = i;
+    el.textContent = p;
+    el.addEventListener('click', () => {
+      const sel = window.getSelection();
+      if(sel && sel.toString().trim().length > 0) return;
+      const t = studyTimings[i].start;
+      if(state.isDemo) state.demoTime = t;
+      else audio.currentTime = t;
+      updateStudyUI();
+    });
+    textEl.appendChild(el);
+  });
+
+  textEl.scrollTop = 0;
+}
+
+function updateStudyUI(){
+  const cur = state.current;
+  if(!cur) return;
+  if(studyLastCode !== cur.code) loadStudyText();
+
+  const t = getStudyCurrentTime();
+  const total = getStudyDuration();
+  const pct = Math.min(100, (t / total) * 100);
+  $('#studyCurTime').textContent = fmtTime(t);
+  $('#studyTotTime').textContent = fmtTime(total);
+  $('#studyProgressFill').style.width = pct + '%';
+
+  const icon = $('#studyPlayIcon');
+  const playing = state.isDemo ? state.isPlaying : (!audio.paused && !audio.ended);
+  icon.innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+
+  if(studyTimings.length > 0){
+    const idx = findActiveParagraph(t);
+    if(idx !== studyActiveIdx){
+      studyActiveIdx = idx;
+      const paras = textEl.querySelectorAll('.study-para');
+      paras.forEach((el, i) => el.classList.toggle('active', i === idx));
+      if(!userScrolled && paras[idx]){
+        isAutoScrolling = true;
+        paras[idx].scrollIntoView({ behavior:'smooth', block:'center' });
+        setTimeout(() => { isAutoScrolling = false; }, 500);
+      }
+    }
+  }
+}
+
+setInterval(() => {
+  if(panel.classList.contains('active')) updateStudyUI();
+}, 200);
+
+textEl.addEventListener('scroll', () => {
+  if(isAutoScrolling) return;
+  userScrolled = true;
+  clearTimeout(scrollCooldown);
+  scrollCooldown = setTimeout(() => { userScrolled = false; }, 3000);
+}, { passive: true });
+
+// ============================================================
+// CAPTURES
+// ============================================================
+function flash(msg){
+  const el = document.createElement('div');
+  el.className = 'study-flash';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function addCapture(text){
+  const cur = state.current; if(!cur) return;
+  const t = getStudyCurrentTime();
+  captures.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    code: cur.code,
+    title: cur.title,
+    text: text.trim(),
+    time: Math.floor(t),
+    createdAt: new Date().toISOString()
+  });
+  saveCaptures();
+  renderCaptures();
+  flash('Capturado · ' + cur.code);
+}
+
+function renderCaptures(){
+  const list = $('#studyCapturesList');
+  $('#studyCapturesCount').textContent = captures.length;
+  if(captures.length === 0){
+    list.innerHTML = '<div class="study-captures-empty">⭐<br>Selecciona un pasaje del texto<br>y pulsa "Capturar" para guardarlo aquí.</div>';
+    return;
+  }
+  list.innerHTML = captures.map(c => `
+    <div class="study-capture" data-id="${c.id}">
+      <div class="study-capture-text">${escapeHtml(c.text)}</div>
+      <div class="study-capture-footer">
+        <span class="study-capture-time" data-code="${c.code}" data-time="${c.time}">${c.code} · ${fmtTime(c.time)}</span>
+        <button class="study-capture-remove" data-id="${c.id}" title="Eliminar">×</button>
+      </div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.study-capture-time').forEach(el => {
+    el.addEventListener('click', () => jumpToCapture(el.dataset.code, parseInt(el.dataset.time)));
+  });
+  list.querySelectorAll('.study-capture-remove').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      captures = captures.filter(c => c.id !== el.dataset.id);
+      saveCaptures();
+      renderCaptures();
+    });
+  });
+}
+
+function jumpToCapture(code, time){
+  const cur = state.current;
+  if(!cur || cur.code !== code){
+    playSingle(code);
+    setTimeout(() => {
+      if(state.isDemo) state.demoTime = time;
+      else audio.currentTime = time;
+      updateStudyUI();
+    }, 400);
+  } else {
+    if(state.isDemo) state.demoTime = time;
+    else audio.currentTime = time;
+    updateStudyUI();
+  }
+}
+
+function hideSelHint(){ selHint.classList.remove('show'); }
+
+selHint.addEventListener('mousedown', e => { e.preventDefault(); clickInProgress = true; });
+selHint.addEventListener('click', () => {
+  clickInProgress = false;
+  const sel = window.getSelection();
+  const text = sel.toString().trim();
+  if(text) addCapture(text);
+  sel.removeAllRanges();
+  hideSelHint();
+});
+
+document.addEventListener('selectionchange', () => {
+  if(!panel.classList.contains('active')) return;
+  if(clickInProgress) return;
+  const sel = window.getSelection();
+  const text = sel.toString().trim();
+  if(text.length >= 5 && sel.rangeCount > 0){
+    try {
+      const range = sel.getRangeAt(0);
+      if(textEl.contains(range.commonAncestorContainer)){
+        const rect = range.getBoundingClientRect();
+        selHint.style.left = (rect.left + rect.width / 2) + 'px';
+        selHint.style.top = (rect.top - 44) + 'px';
+        selHint.classList.add('show');
+        return;
+      }
+    } catch(e) {}
+  }
+  hideSelHint();
+});
+
+// ============================================================
+// EVENTS — CONTROLS
+// ============================================================
+$('#btnPlay').addEventListener('click', togglePlay);
+$('#btnNext').addEventListener('click', nextTrack);
+$('#btnPrev').addEventListener('click', prevTrack);
+$('#btnQueue').addEventListener('click', () => $('#playerQueue').classList.toggle('open'));
+$('#btnStudy').addEventListener('click', () => {
+  if(state.current) openStudy(state.current.code);
+});
+$('#playerProgress').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  if(state.isDemo){
+    state.demoTime = pct * state.demoDuration;
+  } else if(audio.duration){
+    audio.currentTime = pct * audio.duration;
+  }
+});
+
+$('#studyClose').addEventListener('click', closeStudy);
+$('#studyPlayBtn').addEventListener('click', () => {
+  togglePlay();
+  setTimeout(updateStudyUI, 60);
+});
+$('#studyProgress').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  const t = pct * getStudyDuration();
+  if(state.isDemo) state.demoTime = t;
+  else audio.currentTime = t;
+  updateStudyUI();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && panel.classList.contains('active')) closeStudy();
+});
+
+// Captures export/import/clear
+$('#studyExportBtn').addEventListener('click', () => {
+  if(captures.length === 0){ flash('No hay capturas'); return; }
+  const blob = new Blob([JSON.stringify(captures, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `sant-mat-capturas-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  flash(`Exportadas ${captures.length}`);
+});
+$('#studyImportBtn').addEventListener('click', () => $('#importFile').click());
+$('#importFile').addEventListener('change', e => {
+  const file = e.target.files?.[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if(!Array.isArray(imported)) throw new Error('Formato inválido');
+      const existingIds = new Set(captures.map(c => c.id));
+      let added = 0;
+      imported.forEach(c => { if(c.id && !existingIds.has(c.id)){ captures.push(c); added++; } });
+      saveCaptures();
+      renderCaptures();
+      flash(added > 0 ? `Importadas ${added}` : 'Nada nuevo');
+    } catch(err) { alert('Error al importar: ' + err.message); }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+});
+$('#studyClearBtn').addEventListener('click', () => {
+  if(captures.length === 0) return;
+  if(!confirm(`¿Borrar las ${captures.length} capturas?`)) return;
+  captures = []; saveCaptures(); renderCaptures();
+});
+
+// Text loader
+$('#txtLoader').addEventListener('change', async e => {
+  const files = [...e.target.files || []];
+  if(files.length === 0) return;
+  const result = await loadTxtFiles(files);
+  flash(`Cargados ${result.loaded} capítulos de ${result.total}`);
+  loadStudyText();
+  e.target.value = '';
+});
+
+// Search
+let searchTimeout;
+$('#searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => performSearch(e.target.value), 180);
+});
+$('#searchClear').addEventListener('click', () => {
+  $('#searchInput').value = '';
+  performSearch('');
+  $('#searchInput').focus();
+});
+$('#playAllQueue').addEventListener('click', playAllSearchQueue);
+
+// ============================================================
+// INIT
+// ============================================================
+renderChips();
+renderCatalog();
+document.querySelector('.book[data-book="fm1"]')?.classList.add('open');
+</script>
+
+</body>
+</html>
