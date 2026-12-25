@@ -331,6 +331,12 @@ body.study-open{overflow:hidden}
         </div>
         <div class="study-progress" id="studyProgress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
         <div class="study-hint">Click en un párrafo → salta el audio a ese punto</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+          <button id="markBtn" style="padding:8px 16px;border-radius:8px;background:var(--gold);color:#0d1117;font-weight:600;font-size:13px">Marcar párrafo</button>
+          <button id="undoMarkBtn" style="padding:8px 12px;border-radius:8px;background:var(--surface-3);color:var(--text);font-size:12px">Deshacer</button>
+          <button id="exportMarksBtn" style="padding:8px 12px;border-radius:8px;background:var(--surface-3);color:var(--text);font-size:12px">Exportar</button>
+          <span id="markCount" style="font-family:var(--mono);font-size:11px;color:var(--text-3);align-self:center">0 marcas</span>
+        </div>
       </div>
       <div class="study-captures-card">
         <div class="study-captures-head">
@@ -397,6 +403,16 @@ const BOOKS = [
 
 const ALL = [];
 BOOKS.forEach(b => b.chapters.forEach(c => ALL.push({...c, bookId:b.id, bookTitle:b.title, bookCode:b.code})));
+
+// ============================================================
+// SYNC_MARKS — Marcas manuales de sincronía (segundos donde empieza cada párrafo)
+// Formato: { "FM1-01": [0, 2.3, 14.5, 35.8, ...], "FM1-02": [...] }
+// ============================================================
+const SYNC_MARKS = {};
+try {
+  const stored = localStorage.getItem('sant-mat-marks-v1');
+  if (stored) Object.assign(SYNC_MARKS, JSON.parse(stored));
+} catch(e) {}
 
 // ============================================================
 // TEXTS — Cargados desde localStorage o desde los .txt
@@ -867,18 +883,85 @@ function closeStudy(){
 }
 
 function computeTimings(paragraphs, durationSec){
+  const code = state.current?.code;
+  const marks = (typeof SYNC_MARKS !== 'undefined' && code) ? SYNC_MARKS[code] : null;
+  const n = paragraphs.length;
   const totalWords = paragraphs.reduce((s, p) => s + p.split(/\s+/).length, 0) || 1;
+
+  // Base proporcional (respaldo)
+  const base = [];
   let cum = 0;
-  return paragraphs.map(p => {
-    const wc = p.split(/\s+/).length;
-    const start = (cum / totalWords) * durationSec;
+  for (let i = 0; i < n; i++) {
+    const wc = paragraphs[i].split(/\s+/).length;
+    const s = (cum / totalWords) * durationSec;
     cum += wc;
-    const end = (cum / totalWords) * durationSec;
-    return { start, end };
-  });
+    const e = (cum / totalWords) * durationSec;
+    base.push({ start: s, end: e });
+  }
+
+  if (!marks || marks.length === 0) return base;
+
+  const known = [];
+  for (let i = 0; i < n; i++) {
+    if (marks[i] != null) known.push({ i, t: Number(marks[i]) });
+  }
+  if (known.length === 0) return base;
+
+  const timings = new Array(n);
+
+  for (let k = 0; k < known.length; k++) {
+    const cur = known[k];
+    const next = known[k + 1];
+
+    if (k === 0 && cur.i > 0) {
+      const span = cur.t;
+      const wordsBefore = paragraphs.slice(0, cur.i).reduce((s, p) => s + p.split(/\s+/).length, 0) || 1;
+      let c = 0;
+      for (let i = 0; i < cur.i; i++) {
+        const wc = paragraphs[i].split(/\s+/).length;
+        timings[i] = { start: (c / wordsBefore) * span, end: ((c + wc) / wordsBefore) * span };
+        c += wc;
+      }
+    }
+
+    timings[cur.i] = { start: cur.t, end: next ? next.t : durationSec };
+
+    if (next) {
+      const gapWords = paragraphs.slice(cur.i + 1, next.i).reduce((s, p) => s + p.split(/\s+/).length, 0);
+      if (gapWords > 0) {
+        let c = 0;
+        const span = next.t - cur.t;
+        for (let i = cur.i + 1; i < next.i; i++) {
+          const wc = paragraphs[i].split(/\s+/).length;
+          timings[i] = { start: cur.t + (c / gapWords) * span, end: cur.t + ((c + wc) / gapWords) * span };
+          c += wc;
+        }
+      }
+      timings[cur.i].end = next.t;
+    } else {
+      const restWords = paragraphs.slice(cur.i + 1).reduce((s, p) => s + p.split(/\s+/).length, 0);
+      if (restWords > 0) {
+        let c = 0;
+        const span = Math.max(1, durationSec - cur.t);
+        for (let i = cur.i + 1; i < n; i++) {
+          const wc = paragraphs[i].split(/\s+/).length;
+          timings[i] = { start: cur.t + (c / restWords) * span, end: cur.t + ((c + wc) / restWords) * span };
+          c += wc;
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    if (!timings[i]) timings[i] = base[i];
+  }
+  if (n > 0) timings[n - 1].end = durationSec;
+  return timings;
 }
 
 function findActiveParagraph(time){
+  if (studyTimings.length === 0) return -1;
+  if (time < studyTimings[0].start) return -1;
   for (let i = 0; i < studyTimings.length; i++) {
     if(time >= studyTimings[i].start && time < studyTimings[i].end) return i;
   }
@@ -1248,7 +1331,55 @@ function updatePlayerTime(){
 }
 setInterval(updatePlayerTime, 250);
 audio.addEventListener('loadedmetadata', updatePlayerTime);
-</script>
 
+// === MARCAS MANUALES DE SINCRONÍA ===
+function saveMarks(){
+  try { localStorage.setItem('sant-mat-marks-v1', JSON.stringify(SYNC_MARKS)); } catch(e){}
+}
+
+function updateMarkCount(){
+  const code = state.current?.code;
+  const count = (SYNC_MARKS[code] || []).length;
+  const el = document.getElementById('markCount');
+  if(el) el.textContent = count + (count === 1 ? ' marca' : ' marcas');
+}
+
+document.getElementById('markBtn')?.addEventListener('click', () => {
+  const cur = state.current;
+  if (!cur) return;
+  const t = state.isDemo ? state.demoTime : audio.currentTime;
+  if (!SYNC_MARKS[cur.code]) SYNC_MARKS[cur.code] = [];
+  SYNC_MARKS[cur.code].push(Math.round(t * 10) / 10);
+  saveMarks();
+  updateMarkCount();
+  flash(`Párrafo ${SYNC_MARKS[cur.code].length} marcado en ${fmtTime(t)}`);
+});
+
+document.getElementById('undoMarkBtn')?.addEventListener('click', () => {
+  const cur = state.current;
+  if (!cur || !SYNC_MARKS[cur.code] || SYNC_MARKS[cur.code].length === 0) return;
+  SYNC_MARKS[cur.code].pop();
+  saveMarks();
+  updateMarkCount();
+  flash('Última marca eliminada');
+});
+
+document.getElementById('exportMarksBtn')?.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(SYNC_MARKS, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'sant-mat-marcas-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Actualizar contador al abrir Estudio o cambiar de capítulo
+const _origLoadStudyText = loadStudyText;
+loadStudyText = function(){
+  _origLoadStudyText.apply(this, arguments);
+  updateMarkCount();
+};
+</script>
 </body>
 </html>
