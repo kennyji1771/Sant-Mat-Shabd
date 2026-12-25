@@ -39,7 +39,7 @@ img{max-width:100%;display:block}
 .hero{position:relative;padding:64px 20px 48px;max-width:1180px;margin:0 auto;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,var(--gold-dim) 0%,transparent 60%);pointer-events:none;z-index:0}
 .hero-inner{position:relative;z-index:1}
-.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:23px}
 .hero-title{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,72px);line-height:1.05;margin-bottom:18px}
 .hero-title em{color:var(--gold);font-style:italic}
 .hero-sub{font-size:clamp(15px,1.6vw,17.5px);color:var(--text-2);max-width:640px;margin:0 auto 28px;line-height:1.65}
@@ -127,6 +127,7 @@ img{max-width:100%;display:block}
 .player-code .demo-badge{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--surface-3);color:var(--text-3)}
 .player-title{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.2;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player-book{font-size:11.5px;color:var(--text-3)}
+.player-time{font-family:var(--mono);font-size:10.5px;color:var(--text-2);margin-top:3px}
 .player-controls{display:flex;align-items:center;gap:6px}
 .pbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);transition:all .18s}
 .pbtn:hover{background:var(--surface-3);color:var(--text)}
@@ -157,7 +158,7 @@ body.study-open{overflow:hidden}
 .study-close:hover{background:var(--surface-3);color:var(--text)}
 .study-body{flex:1;display:grid;grid-template-columns:1fr 380px;overflow:hidden}
 .study-text{overflow-y:auto;padding:32px 40px 60px;scroll-behavior:smooth;border-right:1px solid var(--border)}
-.study-para{font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--text);margin-bottom:18px;padding:10px 14px;border-radius:8px;cursor:pointer;transition:all .25s;border-left:3px solid transparent;position:relative}
+.study-para{font-family:var(--serif);font-size:23px;line-height:1.7;color:var(--text);margin-bottom:18px;padding:10px 14px;border-radius:8px;cursor:pointer;transition:all .25s;border-left:3px solid transparent;position:relative}
 .study-para:hover{background:var(--surface-2)}
 .study-para.active{background:var(--gold-dim);border-left-color:var(--gold);padding-left:16px;margin-left:-16px}
 .study-para.active::before{content:"";position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:studyPulse 1.5s infinite}
@@ -203,7 +204,7 @@ body.study-open{overflow:hidden}
 @media (max-width:960px){
   .study-body{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .study-text{padding:20px 18px 40px;border-right:0;border-bottom:1px solid var(--border)}
-  .study-para{font-size:17px;padding:8px 12px}
+  .study-para{font-size:21px;padding:8px 12px}
   .study-side{padding:12px;max-height:42vh;gap:12px}
   .study-player-card{position:static}
   .study-header{padding:12px 16px}
@@ -291,10 +292,11 @@ body.study-open{overflow:hidden}
   <div class="player-inner">
     <div class="player-thumb" id="playerThumb"></div>
     <div class="player-info">
-      <div class="player-code" id="playerCode"></div>
-      <div class="player-title" id="playerTitle">—</div>
-      <div class="player-book" id="playerBook"></div>
-    </div>
+  <div class="player-code" id="playerCode"></div>
+  <div class="player-title" id="playerTitle">—</div>
+  <div class="player-book" id="playerBook"></div>
+  <div class="player-time" id="playerTime">0:00 / 0:00</div>
+</div>
     <div class="player-controls">
       <button class="pbtn" id="btnPrev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
       <button class="pbtn pbtn-main" id="btnPlay" aria-label="Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
@@ -1209,6 +1211,43 @@ $('#playAllQueue').addEventListener('click', playAllSearchQueue);
 renderChips();
 renderCatalog();
 document.querySelector('.book[data-book="fm1"]')?.classList.add('open');
+// === AUTO-LOAD DE LOS 4 LIBROS ===
+async function autoLoadTexts(){
+  const files = ['libro1.txt','libro2.txt','libro3.txt','libro4.txt'];
+  let ok = 0;
+  for(const name of files){
+    try {
+      const res = await fetch(name);
+      if(!res.ok) continue;
+      const text = await res.text();
+      const bookKey = name.replace('.txt','');
+      const codes = BOOK_MAP[bookKey];
+      if(!codes) continue;
+      const chapters = splitChapters(text);
+      chapters.forEach((chapText, i) => {
+        if(codes[i]){ TEXTS[codes[i]] = parseParagraphs(chapText); ok++; }
+      });
+    } catch(e){ console.warn('No se pudo cargar', name, e); }
+  }
+  if(TEXTS['FM3-02a']) TEXTS['FM3-02b'] = TEXTS['FM3-02a'];
+  if(TEXTS['FM4-03a']) TEXTS['FM4-03b'] = TEXTS['FM4-03a'];
+  if(TEXTS['FM4-06a']) TEXTS['FM4-06b'] = TEXTS['FM4-06a'];
+  if(ok > 0){ saveTexts(); console.log('Textos cargados automáticamente:', ok, 'capítulos'); }
+}
+autoLoadTexts();
+
+// === RELOJ DEL MINI-REPRODUCTOR ===
+function updatePlayerTime(){
+  if(!state.current) return;
+  const cur = state.isDemo ? state.demoTime : audio.currentTime;
+  const dur = state.isDemo
+    ? state.demoDuration
+    : (isNaN(audio.duration) || !audio.duration ? parseDuration(state.current.duration) : audio.duration);
+  const el = document.getElementById('playerTime');
+  if(el) el.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+}
+setInterval(updatePlayerTime, 250);
+audio.addEventListener('loadedmetadata', updatePlayerTime);
 </script>
 
 </body>
