@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Sant Mat Shabd — Fábrica de Horizontes</title>
+<title>Filosofía de los Maestros — Hazur Sawan Singh Ji · Sant Mat Shabd</title>
+<meta name="description" content="Filosofía de los Maestros, de Hazur Sawan Singh Ji: cuatro libros, treinta audios, texto sincronizado y capturas. Edición digital de Fábrica de Horizontes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -232,6 +233,97 @@ body.study-open{overflow:hidden}
   .pbtn{width:32px;height:32px}
   .pbtn-main{width:40px;height:40px}
 }
+
+/* ============================================================
+   v3 — jerarquía editorial, barra de captura, avisos
+   ============================================================ */
+/* Jerarquía: el libro y el autor mandan; la editorial queda de apoyo */
+.brand-name{font-size:16.5px}
+.brand-tag{font-size:10px;letter-spacing:.13em;opacity:.7;margin-top:2px;line-height:1.45}
+.hero-author{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.5vw,27px);color:var(--gold-soft);letter-spacing:.02em;margin:0 0 20px;font-weight:500}
+.hero-eyebrow{letter-spacing:.24em;font-size:10.5px;opacity:.85}
+.book-author{font-size:12px;color:var(--text-2);margin-bottom:5px}
+.book-author b{font-weight:500;color:var(--text-2)}
+.book-title{font-size:22px}
+.book-numero{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;font-weight:500;margin-bottom:3px}
+.chapter-book{font-size:11.5px;color:var(--text-3)}
+.chapter-book b{font-weight:500;color:var(--text-2)}
+.site-footer{max-width:1180px;margin:0 auto;padding:26px 20px 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);line-height:1.6}
+.site-footer b{color:var(--text-2);font-weight:500}
+.site-footer .foot-brand{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+/* Buscador: modo AND por defecto */
+.search-modes{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.search-mode{padding:5px 12px;font-size:11.5px;color:var(--text-3);font-weight:500;transition:all .15s}
+.search-mode.on{background:var(--gold-dim);color:var(--gold)}
+.search-mode:hover{color:var(--gold-soft)}
+.search-fields{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+
+/* Avisos */
+.notice{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:300;width:min(680px,92vw);background:var(--surface-3);border:1px solid var(--danger);border-left:3px solid var(--danger);border-radius:12px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 18px 44px -14px rgba(0,0,0,.75);font-size:13px;line-height:1.45;animation:noticeIn .22s ease-out}
+.notice.info{border-color:var(--gold);border-left-color:var(--gold)}
+.notice-body{flex:1;min-width:0}
+.notice-title{font-weight:600;margin-bottom:3px}
+.notice-text{color:var(--text-2)}
+.notice-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.notice-btn{padding:6px 12px;border-radius:7px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--text);font-weight:500}
+.notice-btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+.notice-close{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:var(--text-3);flex-shrink:0;font-size:16px;line-height:1}
+.notice-close:hover{background:var(--surface);color:var(--text)}
+@keyframes noticeIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* Barra de captura fija */
+.study-body{position:relative}
+.cap-bar{position:absolute;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(18,24,31,.97);backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -14px 34px -20px #000}
+.cap-bar-preview{flex:1;min-width:0;font-family:var(--serif);font-size:14.5px;color:var(--text-3);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cap-bar-preview.has{color:var(--text)}
+.cap-bar-actions{display:flex;gap:8px;flex-shrink:0;align-items:center}
+.cap-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;font-size:12.5px;font-weight:500;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);transition:all .15s;white-space:nowrap}
+.cap-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold-soft)}
+.cap-btn:disabled{opacity:.4;cursor:not-allowed}
+.cap-primary{background:var(--gold);color:#0d1117;border-color:var(--gold);font-weight:600}
+.cap-primary:hover:not(:disabled){background:var(--gold-soft);color:#0d1117}
+.cap-ghost{background:transparent}
+.cap-badge{font-family:var(--mono);font-size:10px;background:var(--gold-dim);color:var(--gold);padding:1px 6px;border-radius:9px;font-weight:600}
+.study-text{padding-bottom:104px}
+.study-side{padding-bottom:104px}
+.study-captures-list{max-height:calc(100vh - 400px)}
+
+/* Vista de capturas de toda la colección */
+.cap-modal{position:fixed;inset:0;z-index:180;background:rgba(8,11,15,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.cap-modal.open{display:flex}
+.cap-modal-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:min(780px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -24px #000}
+.cap-modal-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--surface-2),var(--surface))}
+.cap-modal-title{font-family:var(--serif);font-size:20px;font-weight:600;flex:1;min-width:140px}
+.cap-modal-title span{font-family:var(--mono);font-size:11px;color:var(--gold);background:var(--gold-dim);padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.cap-modal-tools{display:flex;gap:6px;flex-wrap:wrap}
+.cap-tool{padding:7px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-2);font-weight:500}
+.cap-tool:hover{border-color:var(--gold);color:var(--gold-soft)}
+.cap-tool.danger:hover{border-color:var(--danger);color:#fff;background:var(--danger)}
+.cap-filters{padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);align-items:center}
+.cap-filter-input{flex:1;min-width:140px;padding:8px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:13px}
+.cap-filter-input:focus{outline:none;border-color:var(--gold)}
+.cap-filter-select{padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:12.5px}
+.cap-modal-list{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.cap-item{background:var(--surface-2);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}
+.cap-item-text{font-family:var(--serif);font-size:15.5px;line-height:1.5;margin-bottom:9px}
+.cap-item-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text-3)}
+.cap-item-jump{font-family:var(--mono);font-size:11px;color:var(--gold);background:var(--gold-dim);padding:3px 8px;border-radius:6px;cursor:pointer}
+.cap-item-jump:hover{background:var(--gold);color:#0d1117}
+.cap-item-del{margin-left:auto;width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:var(--text-3);font-size:15px}
+.cap-item-del:hover{background:var(--danger);color:#fff}
+.cap-empty{padding:44px 20px;text-align:center;color:var(--text-3);font-size:13px;line-height:1.7}
+@media (max-width:720px){
+  .cap-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .cap-bar-preview{flex-basis:100%;-webkit-line-clamp:1;font-size:13px}
+  .cap-bar-actions{width:100%}
+  .cap-btn{flex:1;justify-content:center;padding:9px 8px}
+  .study-text{padding-bottom:118px}
+  .study-side{padding-bottom:118px}
+  .cap-modal{padding:0;align-items:stretch}
+  .cap-modal-panel{max-height:100vh;border-radius:0;border:0}
+}
+
 </style>
 </head>
 <body>
@@ -255,11 +347,14 @@ body.study-open{overflow:hidden}
 
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-eyebrow">Hazur Maharaj Sawan Singh Ji · Filosofía de los Maestros</div>
-    <h1 class="hero-title"> Resumen de la obra completa,<br><em> Fábrica </em> de Horizontes </h1>
-    <p class="hero-sub">Cuatro libros, treinta audios, una sola pregunta de fondo. Escribe tres o cuatro palabras y la Fábrica de Horizontes teje una cola correlativa.</p>
+    <div class="hero-eyebrow">Sant Mat Shabd · obra completa</div>
+    <h1 class="hero-title">Filosofía de los <em>Maestros</em></h1>
+    <div class="hero-author">Hazur Sawan Singh Ji</div>
+    <p class="hero-sub">Cuatro libros, treinta audios, una sola pregunta de fondo. Escribe tres o cuatro palabras y el catálogo arma una cola correlativa.</p>
     <div class="hero-meta">
-      <span><b>4</b> libros</span><span class="dot">·</span><span><b>27</b> temas</span><span class="dot">·</span><span><b>30</b> audios</span>
+      <span><b id="metaLibros">4</b> libros</span><span class="dot">·</span>
+      <span><b id="metaAudios">30</b> audios</span><span class="dot">·</span>
+      <span><b id="metaHoras">—</b> de audio</span>
     </div>
     <div class="chips" id="chips"></div>
   </div>
@@ -272,6 +367,10 @@ body.study-open{overflow:hidden}
       <div class="search-intro-text">
         <div class="search-intro-title" id="searchIntroTitle">Correlación temática</div>
         <div class="search-intro-sub" id="searchIntroSub"></div>
+      </div>
+      <div class="search-modes" id="searchModes" role="group" aria-label="Modo de búsqueda">
+        <button class="search-mode on" data-mode="and" title="Deben aparecer todos los términos">todas</button>
+        <button class="search-mode" data-mode="or" title="Basta con que aparezca uno">cualquiera</button>
       </div>
       <button class="btn btn-primary" id="playAllQueue"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Reproducir esta cola</button>
     </div>
@@ -287,16 +386,24 @@ body.study-open{overflow:hidden}
   </section>
 </main>
 
+<footer class="site-footer">
+  <div>
+    <div class="foot-brand">Fábrica de Horizontes</div>
+    <div id="footCounts">Filosofía de los Maestros · Hazur Sawan Singh Ji</div>
+  </div>
+  <div id="footStatus">Marcas de sincronía y capturas se guardan en este navegador.</div>
+</footer>
+
 <div class="player" id="player">
   <div class="player-progress" id="playerProgress"><div class="player-progress-fill" id="playerProgressFill"></div></div>
   <div class="player-inner">
     <div class="player-thumb" id="playerThumb"></div>
     <div class="player-info">
-  <div class="player-code" id="playerCode"></div>
-  <div class="player-title" id="playerTitle">—</div>
-  <div class="player-book" id="playerBook"></div>
-  <div class="player-time" id="playerTime">0:00 / 0:00</div>
-</div>
+      <div class="player-code" id="playerCode"></div>
+      <div class="player-title" id="playerTitle">—</div>
+      <div class="player-book" id="playerBook"></div>
+      <div class="player-time" id="playerTime">0:00 / 0:00</div>
+    </div>
     <div class="player-controls">
       <button class="pbtn" id="btnPrev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
       <button class="pbtn pbtn-main" id="btnPlay" aria-label="Play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
@@ -311,13 +418,14 @@ body.study-open{overflow:hidden}
   </div>
 </div>
 
-<!-- STUDY PANEL -->
+<!-- PANEL DE ESTUDIO -->
 <div class="study-panel" id="studyPanel">
   <div class="study-header">
     <div class="study-header-info">
       <div class="study-code" id="studyCode">—</div>
       <div class="study-title" id="studyTitle">—</div>
       <div class="study-book" id="studyBook"></div>
+      <div class="study-book" id="studySource" style="font-size:11px;opacity:.75"></div>
     </div>
     <button class="study-close" id="studyClose" title="Cerrar (Esc)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
@@ -330,26 +438,51 @@ body.study-open{overflow:hidden}
           <div class="study-time"><b id="studyCurTime">0:00</b><span class="study-time-sep">/</span><span id="studyTotTime">0:00</span></div>
         </div>
         <div class="study-progress" id="studyProgress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
-        <div class="study-hint">Click en un párrafo → salta el audio a ese punto</div>
+        <div class="study-hint">Toca un párrafo y el audio salta a ese punto</div>
         <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
           <button id="markBtn" style="padding:8px 16px;border-radius:8px;background:var(--gold);color:#0d1117;font-weight:600;font-size:13px">Marcar párrafo</button>
           <button id="undoMarkBtn" style="padding:8px 12px;border-radius:8px;background:var(--surface-3);color:var(--text);font-size:12px">Deshacer</button>
-          <button id="exportMarksBtn" style="padding:8px 12px;border-radius:8px;background:var(--surface-3);color:var(--text);font-size:12px">Exportar</button>
+          <button id="exportMarksBtn" style="padding:8px 12px;border-radius:8px;background:var(--surface-3);color:var(--text);font-size:12px">Exportar marcas</button>
           <span id="markCount" style="font-family:var(--mono);font-size:11px;color:var(--text-3);align-self:center">0 marcas</span>
         </div>
       </div>
       <div class="study-captures-card">
         <div class="study-captures-head">
-          <div class="study-captures-title"><span>⭐ Capturas</span><span class="study-captures-count" id="studyCapturesCount">0</span></div>
-          <div class="study-captures-actions">
-            <button class="study-cap-btn" id="studyExportBtn" title="Exportar JSON"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-            <button class="study-cap-btn" id="studyImportBtn" title="Importar JSON"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></button>
-            <button class="study-cap-btn danger" id="studyClearBtn" title="Limpiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
-          </div>
+          <div class="study-captures-title"><span>Capturas</span><span class="study-captures-count" id="studyCapturesCount">0</span></div>
+          <button class="cap-btn cap-ghost" id="openCapModal" style="padding:6px 10px;font-size:11.5px">Ver todas</button>
         </div>
         <div class="study-captures-list" id="studyCapturesList"></div>
       </div>
     </aside>
+    <div class="cap-bar" id="capBar">
+      <div class="cap-bar-preview" id="capPreview">Seleccioná un pasaje del texto: se captura con su minuto y su capítulo.</div>
+      <div class="cap-bar-actions">
+        <button class="cap-btn cap-primary" id="capSave" disabled>Capturar</button>
+        <button class="cap-btn" id="capListen" disabled>Escuchar desde aquí</button>
+        <button class="cap-btn cap-ghost" id="capOpenAll">Capturas <span class="cap-badge" id="capBarCount">0</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISTA DE TODAS LAS CAPTURAS -->
+<div class="cap-modal" id="capModal">
+  <div class="cap-modal-panel">
+    <div class="cap-modal-head">
+      <div class="cap-modal-title">Capturas de la colección <span id="capModalCount">0</span></div>
+      <div class="cap-modal-tools">
+        <button class="cap-tool" id="capExportJson">JSON</button>
+        <button class="cap-tool" id="capExportTxt">Texto plano</button>
+        <button class="cap-tool" id="capImport">Importar</button>
+        <button class="cap-tool danger" id="capClear">Borrar todas</button>
+        <button class="notice-close" id="capModalClose" aria-label="Cerrar">×</button>
+      </div>
+    </div>
+    <div class="cap-filters">
+      <input class="cap-filter-input" id="capFilterText" placeholder="Filtrar por texto o capítulo…" autocomplete="off">
+      <select class="cap-filter-select" id="capFilterBook"></select>
+    </div>
+    <div class="cap-modal-list" id="capModalList"></div>
   </div>
 </div>
 
@@ -357,95 +490,702 @@ body.study-open{overflow:hidden}
 <input type="file" id="importFile" accept=".json" style="display:none">
 
 <script>
-// ============================================================
-// MANIFEST — Los 30 capítulos con metadata completa
-// ============================================================
-const BOOKS = [
-  {id:"fm1",code:"FM1",title:"Libro 1 — Los fundamentos del buscador",subtitle:"El objetivo, la creación, el karma y la necesidad del Maestro",chapters:[
-    {code:"FM1-01",title:"El objetivo de un buscador",duration:"12:33",durationSec:753,audio:"audio/01-FM1-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","santmat","verdad","fe","sawansingh"],resumen:"Antes de cualquier práctica, la pregunta que sostiene todo: qué es Dios, si existe de verdad, y cuál es el poder que anima el universo.",resena:"El capítulo no pide fe, pide honestidad con la pregunta. Quien busca en serio no se conforma con una respuesta heredada."},
-    {code:"FM1-02",title:"La estructura de la creación",duration:"11:29",durationSec:689,audio:"audio/02-FM1-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","creacion","brahmand","kal","alma"],resumen:"El mapa del universo tal como lo traza el Sant Mat: Pinda, Brahmand, Sach Desh. Y en medio, los cuerpos físico, astral, causal y la mente.",resena:"Las tres regiones inferiores son de Kal. La zona de oscuridad entre Daswan Dwar y la siguiente solo se cruza con ayuda del maestro."},
-    {code:"FM1-03",title:"Karma y transmigración",duration:"19:48",durationSec:1188,audio:"audio/03-FM1-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","karma","reencarnacion","alma","maya"],resumen:"Por qué el alma está aquí. Cómo se forma el karma, quién lleva la cuenta y por qué la rueda no se detiene sola.",resena:"La salida no es hacer más mérito, porque el mérito también ata. Es cortar la causa."},
-    {code:"FM1-04",title:"La necesidad de espiritualidad",duration:"11:36",durationSec:696,audio:"audio/04-FM1-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","dolor","devocion","alma","verdad"],resumen:"El diagnóstico del mundo sin adornos: tormento, ansiedad y tensión. La bancarrota espiritual de una época.",resena:"La espiritualidad no es un lujo de gente devota, es la única necesidad que, si no se atiende, ninguna otra compensa."},
-    {code:"FM1-05",title:"La necesidad de un maestro viviente",duration:"40:29",durationSec:2429,audio:"audio/05-FM1-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","maestroviviente","santguru","iniciacion","shabd"],resumen:"El capítulo más largo del libro, y el que sostiene la serie entera: sin conexión directa y viva, el alma no recibe nada.",resena:"El Shabd no se lee, se recibe. Un libro explica, un maestro transmite."},
-    {code:"FM1-06",title:"Sant Mat, la ciencia espiritual",duration:"24:27",durationSec:1467,audio:"audio/06-FM1-06.mp3",hashtags:["filosofiadelosmaestros","fmlibro1","santmat","suratshabdyoga","shabd","meditacion"],resumen:"Sant Mat es otro nombre del Surat Shabd Yoga. Una práctica, no una creencia, con su método, sus etapas y su comprobación.",resena:"La llama ciencia porque se puede probar por dentro."}
-  ]},
-  {id:"fm2",code:"FM2",title:"Libro 2 — El mundo y el deseo",subtitle:"La casa que no es casa, la acción que no ata, el verbo que cuida y el amor que libera",chapters:[
-    {code:"FM2-01",title:"El mundo no es nuestro hogar",duration:"17:50",durationSec:1070,audio:"audio/07-FM2-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","maya","dolor","alma","verdad"],resumen:"Este universo es inestable y perecedero. No hay estabilidad en ninguna de sus partes, y por eso no se puede llamar hogar a lo que se deshace.",resena:"Quien pone su casa en lo que cambia, vive con miedo. El capítulo no propone huir del mundo, propone dejar de pedirle lo que no puede dar."},
-    {code:"FM2-02",title:"Acción sin deseo",duration:"17:41",durationSec:1061,audio:"audio/08-FM2-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","karma","deseo","ego","seva"],resumen:"El deseo no es el querer cosas, sino la fuerza que se agarra al resultado. El capítulo separa el acto de su fruto.",resena:"La salida no es no hacer nada, es hacer sin quedar preso de lo que venga después."},
-    {code:"FM2-03",title:"No injuriar los sentimientos de los demás",duration:"29:20",durationSec:1760,audio:"audio/09-FM2-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","dolor","ego","servicio","conciencia"],resumen:"La regla más concreta del libro, y la más difícil: abstenerse de herir los sentimientos ajenos, y hacerlo no por educación sino por comprensión.",resena:"El que hiere, hiere primero en sí mismo."},
-    {code:"FM2-04",title:"Amor",duration:"38:01",durationSec:2281,audio:"audio/10-FM2-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro2","amor","devocion","anhelo","alma"],resumen:"El amor no se puede describir con palabras, porque su naturaleza y su grandeza no caben en ellas.",resena:"El camino entero termina en esto y no en una técnica."}
-  ]},
-  {id:"fm3",code:"FM3",title:"Libro 3 — Práctica y muerte",subtitle:"Las virtudes, la meditación, el morir en vida y las etapas del amor",chapters:[
-    {code:"FM3-01",title:"Las virtudes",duration:"39:40",durationSec:2380,audio:"audio/11-FM3-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","devocion","servicio","ego","alma"],resumen:"No se trata de portarse bien: se trata de parecerse, porque solo lo semejante reconoce.",resena:"Antes de meditar hay que ser alguien capaz de sostener lo que la meditación abre."},
-    {code:"FM3-02a",title:"La meditación (parte 1 de 2)",duration:"30:11",durationSec:1811,audio:"audio/12-FM3-02a.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","dhyan","conciencia"],resumen:"El capítulo más práctico de los cuatro libros: el día tiene 24 horas, hay que dedicar 2.5 a la meditación.",resena:"Viene en dos archivos porque es largo. Mismo capítulo: la reseña es esta para las dos partes."},
-    {code:"FM3-02b",title:"La meditación (parte 2 de 2)",duration:"26:51",durationSec:1611,audio:"audio/13-FM3-02b.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","servicio","conciencia"],resumen:"Cómo meditar cuando no se puede dejar de trabajar. Renunciar al uso manual de las cuentas y girarlas solo con la mente.",resena:"Convierte la meditación en algo que cabe en un día corriente."},
-    {code:"FM3-03",title:"La muerte y el morir en vida",duration:"15:54",durationSec:954,audio:"audio/14-FM3-03.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","muerte","alma","liberacion","meditacion"],resumen:"No habla de la muerte como final sino como puerta, y de ahí saca la práctica: morir en vida.",resena:"El que aprende a morir en vida deja de temerle a la muerte."},
-    {code:"FM3-04",title:"Las etapas del amor",duration:"12:11",durationSec:731,audio:"audio/15-FM3-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","amor","anhelo","deseo","devocion"],resumen:"Cómo el deseo se va purificando por etapas, desde el querer hasta el anhelo, y qué se deja en cada una.",resena:"No hay atajo: el amor no salta etapas, las atraviesa."},
-    {code:"FM3-05",title:"Un amante",duration:"14:43",durationSec:883,audio:"audio/16-FM3-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro3","amor","devocion","discipulo","alma"],resumen:"La figura que resume todo: el amante. La condición del adorador común es mejor que la del apegado al mundo.",resena:"Distingue al que cumple del que ama, y deja claro cuál de los dos llega."}
-  ]},
-  {id:"fm4",code:"FM4",title:"Libro 4 — El Señor y el Maestro",subtitle:"El Shabd, el Sat Guru, la protección, la oración, el satsang y la devoción",chapters:[
-    {code:"FM4-01",title:"El Señor",duration:"34:05",durationSec:2045,audio:"audio/17-FM4-01.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","satpurush","verdad","poder","alma"],resumen:"Qué es el Señor, cómo se manifiesta en lo que se ve y por qué no se puede conocer con la inteligencia sola.",resena:"El cimiento de los otros once. Sin esta pregunta bien puesta, lo que sigue se vuelve doctrina."},
-    {code:"FM4-02",title:"La corriente del sonido o Shabd",duration:"49:35",durationSec:2975,audio:"audio/18-FM4-02.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","shabd","naam","creacion","alma"],resumen:"Shabd crea, sostiene y gobierna, y es también la puerta por donde el alma vuelve.",resena:"El capítulo más largo del libro, y el corazón de la serie entera."},
-    {code:"FM4-03a",title:"El maestro o Sat Guru (parte 1 de 2)",duration:"29:17",durationSec:1757,audio:"audio/19-FM4-03a.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","santguru","discipulo","verdad"],resumen:"Qué entendemos por gurú y quién es el gurú. Hay muchos que enseñan y pocos que han llegado.",resena:"La primera mitad pone el criterio: qué distingue al Sat Guru del que solo sabe."},
-    {code:"FM4-03b",title:"El maestro o Sat Guru (parte 2 de 2)",duration:"26:11",durationSec:1571,audio:"audio/20-FM4-03b.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","kal","maya","liberacion"],resumen:"Para qué sirve: el maestro saca al alma de la prisión de Kal y del engaño de Maya, y la une con el Señor.",resena:"El asistente social que lleva leche a los presos hace una buena obra, pero no los saca de la cárcel. Esa diferencia es todo el capítulo."},
-    {code:"FM4-04",title:"La protección del maestro",duration:"30:52",durationSec:1852,audio:"audio/21-FM4-04.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","entrega","promesa","ego"],resumen:"Subordinar la voluntad propia a la del maestro y entregarse.",resena:"La protección no es que nada malo te pase, es que nada te separa."},
-    {code:"FM4-05",title:"La voluntad del Señor y el libre albedrío",duration:"20:40",durationSec:1240,audio:"audio/22-FM4-05.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","karma","tiempo","verdad","alma"],resumen:"Si Dios lo puede todo, qué queda de lo que decido yo.",resena:"El albedrío existe dentro de la voluntad, y usarlo bien es lo único que está en nuestras manos."},
-    {code:"FM4-06a",title:"La oración (parte 1 de 2)",duration:"30:08",durationSec:1808,audio:"audio/23-FM4-06a.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","duda","devocion"],resumen:"El materialista ve la vida como una máquina movida por fuerzas ciegas: desde ahí, la oración no tiene a quién dirigirse.",resena:"La primera mitad desmonta la objeción y pone las condiciones."},
-    {code:"FM4-06b",title:"La oración (parte 2 de 2)",duration:"29:01",durationSec:1741,audio:"audio/24-FM4-06b.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","devocion","verdad"],resumen:"Si la oración es sincera y se desea de corazón, el Señor la oye y la atiende.",resena:"Cierra con la diferencia entre pedir y orar."},
-    {code:"FM4-07",title:"Satsang",duration:"10:05",durationSec:605,audio:"audio/25-FM4-07.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","satsang","santmat","discipulo","verdad"],resumen:"Sat es verdad y sang es compañía. La verdad mora en los santos y en sus reuniones.",resena:"La compañía no es un consejo, es un método."},
-    {code:"FM4-08",title:"Servicio",duration:"16:14",durationSec:974,audio:"audio/26-FM4-08.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","seva","servicio","ego","devocion"],resumen:"Servir al maestro, servir a los suyos, servir sin esperar.",resena:"El servicio que se cobra ya no es servicio."},
-    {code:"FM4-09",title:"La devoción",duration:"35:24",durationSec:2124,audio:"audio/27-FM4-09.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","devocion","amor","anhelo","alma"],resumen:"La devoción no hay que fabricarla: ya está, hay que descubrir hacia dónde apunta.",resena:"Temor, afecto y anhelo son sus formas."},
-    {code:"FM4-10",title:"Temor, afecto y adoración",duration:"12:55",durationSec:775,audio:"audio/28-FM4-10.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","miedo","amor","devocion","deseo"],resumen:"El temor, que parece lo contrario de la devoción, también puede ser su puerta.",resena:"De ahí pasa al afecto y a la adoración, que son el mismo impulso ya limpio."},
-    {code:"FM4-11",title:"Anhelo intenso",duration:"16:27",durationSec:987,audio:"audio/29-FM4-11.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","anhelo","amor","deseo","devocion"],resumen:"Viraj, anhelo intenso, es el estado de amor activo. El amante no quiere perder de vista al amado ni por un momento.",resena:"Uno acerca, el otro ata."},
-    {code:"FM4-12",title:"Los resultados del amor",duration:"27:26",durationSec:1646,audio:"audio/30-FM4-12.mp3",hashtags:["filosofiadelosmaestros","fmlibro4","amor","devocion","alma","liberacion"],resumen:"San Juan viejo, incapaz de andar, repetía solo una frase: amaos los unos a los otros.",resena:"El final de la Filosofía y el resumen de la obra entera."}
-  ]}
-];
+"use strict";
+/* ============================================================================
+   MANIFIESTO DE LA COLECCIÓN — ESTE ES EL ÚNICO BLOQUE QUE HAY QUE EDITAR
+   PARA AÑADIR O CAMBIAR CONTENIDO. Nada de lo que sigue depende de estos datos.
 
-const ALL = [];
-BOOKS.forEach(b => b.chapters.forEach(c => ALL.push({...c, bookId:b.id, bookTitle:b.title, bookCode:b.code})));
+   Estructura:
+     obra.titulo / obra.autor / obra.editorial
+     colecciones[] → libros[] → capitulos[]
 
-// ============================================================
-// SYNC_MARKS — Marcas manuales de sincronía (segundos donde empieza cada párrafo)
-// Formato: { "FM1-01": [0, 2.3, 14.5, 35.8, ...], "FM1-02": [...] }
-// ============================================================
-const SYNC_MARKS = {};
-try {
-  const stored = localStorage.getItem('sant-mat-marks-v1');
-  if (stored) Object.assign(SYNC_MARKS, JSON.parse(stored));
-} catch(e) {}
+   Campos de un libro:
+     id, codigo            identificador corto ("fm1", "FM1")
+     numero                "Libro primero"
+     titulo                título real del libro
+     subtitulo             una línea de contexto
+     fuente                archivo .txt del libro entero (se reparte por CAPÍTULO)
+     capitulos[]           la lista, en el mismo orden que el .txt
 
-// ============================================================
-// TEXTS — Cargados desde localStorage o desde los .txt
-// ============================================================
-const TEXT_STORAGE_KEY = 'sant-mat-texts-v1';
-const CAPTURE_STORAGE_KEY = 'sant-mat-captures-v1';
+   Campos de un capítulo:
+     codigo                "FM1-01"
+     titulo                título del capítulo
+     duracion              segundos exactos del audio (ffprobe)
+     audio                 ruta del mp3
+     cap                   índice (base 0) del capítulo dentro del .txt del libro
+     parte                 opcional [desde, hasta] de párrafos, para los temas
+                           partidos en dos audios: cada parte usa su propio tramo
+     texto                 opcional: ruta de un .txt propio del capítulo.
+                           Si está, se usa en lugar de repartir el libro.
+     hashtags, resumen, resena
+     marcas                inicio de cada párrafo, en décimas de segundo,
+                           generado por detección de silencios (ffmpeg).
+                           Un número por párrafo, en el mismo orden que el
+                           texto que devuelve el reparto del .txt.
 
-let TEXTS = {};
-try {
-  const stored = localStorage.getItem(TEXT_STORAGE_KEY);
-  if (stored) TEXTS = JSON.parse(stored);
-} catch(e) {}
-
-function saveTexts() {
-  try {
-    localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(TEXTS));
-  } catch(e) { console.warn('No se pudo guardar el texto (localStorage lleno):', e); }
-}
-
-// Mapeo de libro → códigos de capítulo en orden
-const BOOK_MAP = {
-  'libro1': ['FM1-01','FM1-02','FM1-03','FM1-04','FM1-05','FM1-06'],
-  'libro2': ['FM2-01','FM2-02','FM2-03','FM2-04'],
-  'libro3': ['FM3-01','FM3-02a','FM3-03','FM3-04','FM3-05'],
-  'libro4': ['FM4-01','FM4-02','FM4-03a','FM4-04','FM4-05','FM4-06a','FM4-07','FM4-08','FM4-09','FM4-10','FM4-11','FM4-12']
+   Las marcas manuales del lector se guardan aparte (localStorage) y pisan a
+   estas sin modificarlas.
+   ========================================================================== */
+const MANIFEST = {
+  version: "3",
+  obra: {
+    titulo: "Filosofía de los Maestros",
+    autor: "Hazur Sawan Singh Ji",
+    editorial: "Fábrica de Horizontes",
+    descripcion: "Cuatro libros, treinta audios, una sola pregunta de fondo."
+  },
+  colecciones: [
+    {
+      id: "fm", codigo: "FM", marca: "Filosofía de los Maestros",
+      libros: [
+        {
+          id: "fm1", codigo: "FM1",
+          numero: "Libro primero",
+          titulo: "Una panorámica",
+          subtitulo: "El objetivo, la creación, el karma y la necesidad del Maestro",
+          fuente: "libro1.txt",
+          capitulos: [
+        {codigo:"FM1-01",titulo:"El objetivo de un buscador",duracion:753.98,audio:"audio/01-FM1-01.mp3",cap:0,hashtags:["filosofiadelosmaestros","fmlibro1","santmat","verdad","fe","sawansingh"],resumen:"Antes de cualquier práctica, la pregunta que sostiene todo: qué es Dios, si existe de verdad, y cuál es el poder que anima el universo.",resena:"El capítulo no pide fe, pide honestidad con la pregunta. Quien busca en serio no se conforma con una respuesta heredada.",marcas:[0,480,604,781,1112,1504,1763,2038,2434,2624,2853,2982,3024,3411,3702,3864,5452,5669,5986,6249,6395,6825]},
+        {codigo:"FM1-02",titulo:"La estructura de la creación",duracion:689.52,audio:"audio/02-FM1-02.mp3",cap:1,hashtags:["filosofiadelosmaestros","fmlibro1","creacion","brahmand","kal","alma"],resumen:"El mapa del universo tal como lo traza el Sant Mat: Pinda, Brahmand, Sach Desh. Y en medio, los cuerpos físico, astral, causal y la mente.",resena:"Las tres regiones inferiores son de Kal. La zona de oscuridad entre Daswan Dwar y la siguiente solo se cruza con ayuda del maestro.",marcas:[0,249,545,1249,1871,2075,2425,2734,2924,3543,3886,4333,4511,4866,5260,5536,6092,6221]},
+        {codigo:"FM1-03",titulo:"Karma y transmigración",duracion:1188.78,audio:"audio/03-FM1-03.mp3",cap:2,hashtags:["filosofiadelosmaestros","fmlibro1","karma","reencarnacion","alma","maya"],resumen:"Por qué el alma está aquí. Cómo se forma el karma, quién lleva la cuenta y por qué la rueda no se detiene sola.",resena:"La salida no es hacer más mérito, porque el mérito también ata. Es cortar la causa.",marcas:[0,246,806,869,950,1127,1335,1847,2088,2454,2608,2808,3072,3095,3311,4067,4102,4492,4862,5174,5343,5541,5727,6366,6703,7248,7409,7517,7711,8056,8268,8478,8620,8794,8984,9112,9145,9194,9284,9322,9368,9567,9853,10162,10306,10375,10944,11164,11508,11720]},
+        {codigo:"FM1-04",titulo:"La necesidad de espiritualidad",duracion:696.64,audio:"audio/04-FM1-04.mp3",cap:3,hashtags:["filosofiadelosmaestros","fmlibro1","dolor","devocion","alma","verdad"],resumen:"El diagnóstico del mundo sin adornos: tormento, ansiedad y tensión. La bancarrota espiritual de una época.",resena:"La espiritualidad no es un lujo de gente devota, es la única necesidad que, si no se atiende, ninguna otra compensa.",marcas:[0,429,577,869,950,1661,1912,2286,2424,2729,2851,3293,3583,3748,4204,4765,5145,5340,5405,5577,5817,5929,6431,6498,6709]},
+        {codigo:"FM1-05",titulo:"La necesidad de un maestro viviente",duracion:2429.84,audio:"audio/05-FM1-05.mp3",cap:4,hashtags:["filosofiadelosmaestros","fmlibro1","maestroviviente","santguru","iniciacion","shabd"],resumen:"El capítulo más largo del libro, y el que sostiene la serie entera: sin conexión directa y viva, el alma no recibe nada.",resena:"El Shabd no se lee, se recibe. Un libro explica, un maestro transmite.",marcas:[0,476,522,1060,1249,1637,1859,2089,2322,2659,2776,3100,3591,3808,3847,4194,4917,4944,4994,5593,5798,5894,6205,6641,7338,7423,7907,8392,9056,9278,9860,10387,10813,11026,11381,11418,12258,12666,13190,13900,14565,15063,15084,15213,15312,15340,15451,15573,15648,15750,15827,16016,16539,16614,17150,17620,18345,18592,18711,18984,19229,19875,19991,20618,20669,20690,21104,21351,21519,21734,22470,22534,22942,23291,23371,23452]},
+        {codigo:"FM1-06",titulo:"Sant Mat, la ciencia espiritual",duracion:1467.58,audio:"audio/06-FM1-06.mp3",cap:5,hashtags:["filosofiadelosmaestros","fmlibro1","santmat","suratshabdyoga","shabd","meditacion"],resumen:"Sant Mat es otro nombre del Surat Shabd Yoga. Una práctica, no una creencia, con su método, sus etapas y su comprobación.",resena:"La llama ciencia porque se puede probar por dentro.",marcas:[0,364,883,1051,1390,1524,1796,1903,2515,2911,3031,3081,3575,4302,4676,5046,5362,5476,6134,6645,7427,7940,8485,8704,9143,9222,9242,9455,9733,9798,10371,10570,10621,10667,10741,10775,11053,11224,11367,11911,12402,13190,13256,13553,13651,14069,14197,14366,14523]}
+          ]
+        },
+        {
+          id: "fm2", codigo: "FM2",
+          numero: "Libro II",
+          titulo: "Relaciones con el mundo",
+          subtitulo: "La casa que no es casa, la acción que no ata, el verbo que cuida y el amor que libera",
+          fuente: "libro2.txt",
+          capitulos: [
+        {codigo:"FM2-01",titulo:"El mundo no es nuestro hogar",duracion:1070.6,audio:"audio/07-FM2-01.mp3",cap:0,hashtags:["filosofiadelosmaestros","fmlibro2","maya","dolor","alma","verdad"],resumen:"Este universo es inestable y perecedero. No hay estabilidad en ninguna de sus partes, y por eso no se puede llamar hogar a lo que se deshace.",resena:"Quien pone su casa en lo que cambia, vive con miedo. El capítulo no propone huir del mundo, propone dejar de pedirle lo que no puede dar.",marcas:[0,192,589,678,775,920,1102,1536,1772,1843,2149,2396,2548,2671,3114,3545,3893,4239,4455,5204,5426,5809,6025,6247,6641,6929,7057,7350,7438,7870,8289,8552,8801,9221,9514,9595,9930,10330]},
+        {codigo:"FM2-02",titulo:"Acción sin deseo",duracion:1061.76,audio:"audio/08-FM2-02.mp3",cap:1,hashtags:["filosofiadelosmaestros","fmlibro2","karma","deseo","ego","seva"],resumen:"El deseo no es el querer cosas, sino la fuerza que se agarra al resultado. El capítulo separa el acto de su fruto.",resena:"La salida no es no hacer nada, es hacer sin quedar preso de lo que venga después.",marcas:[0,320,749,924,1277,1510,1772,1894,2210,2487,3197,3570,3858,4026,4186,4342,4551,4741,4927,5016,5306,5471,5617,5942,6183,6392,6743,6972,7125,7197,7350,7933,8127,8514,8680,8781,9185,9378,9819,10024,10413]},
+        {codigo:"FM2-03",titulo:"No injuriar los sentimientos de los demás",duracion:1760.66,audio:"audio/09-FM2-03.mp3",cap:2,hashtags:["filosofiadelosmaestros","fmlibro2","dolor","ego","servicio","conciencia"],resumen:"La regla más concreta del libro, y la más difícil: abstenerse de herir los sentimientos ajenos, y hacerlo no por educación sino por comprensión.",resena:"El que hiere, hiere primero en sí mismo.",marcas:[0,506,599,1149,1288,1361,1498,1727,1985,2695,3057,3477,3564,3798,4107,4658,5197,5316,5549,5644,5874,6262,6652,6826,7086,7304,7501,8179,8554,8699,8958,8980,9195,9525,9604,10379,10860,11320,12255,12579,12804,12928,13292,13758,13877,14071,14598,14678,14695,14783,15138,15669,15808,16191,16525,17025,17121,17198,17233,17396]},
+        {codigo:"FM2-04",titulo:"Amor",duracion:2281.66,audio:"audio/10-FM2-04.mp3",cap:3,hashtags:["filosofiadelosmaestros","fmlibro2","amor","devocion","anhelo","alma"],resumen:"El amor no se puede describir con palabras, porque su naturaleza y su grandeza no caben en ellas.",resena:"El camino entero termina en esto y no en una técnica.",marcas:[0,401,734,1192,1403,2014,2186,2338,2687,2721,2985,3443,3735,3986,4554,4909,5146,5533,5612,5779,6016,6103,6464,6828,7158,7683,7855,8039,8213,8482,8785,9008,9226,9458,9706,9917,10246,10505,10664,11193,11605,11839,12180,12486,12758,12881,13448,13911,14204,14451,14786,14929,15001,15669,15964,16154,16359,16549,16890,17303,17317,17687,18086,18418,18704,18764,18952,19083,19110,19263,19322,19391,19661,19690,20073,20360,20634,20958,21125,21623,21712,21920,22169,22305,22593,22736]}
+          ]
+        },
+        {
+          id: "fm3", codigo: "FM3",
+          numero: "Libro III",
+          titulo: "La autocomprensión",
+          subtitulo: "Las virtudes, la meditación, el morir en vida y las etapas del amor",
+          fuente: "libro3.txt",
+          capitulos: [
+        {codigo:"FM3-01",titulo:"Las virtudes",duracion:2380.14,audio:"audio/11-FM3-01.mp3",cap:0,hashtags:["filosofiadelosmaestros","fmlibro3","devocion","servicio","ego","alma"],resumen:"No se trata de portarse bien: se trata de parecerse, porque solo lo semejante reconoce.",resena:"Antes de meditar hay que ser alguien capaz de sostener lo que la meditación abre.",marcas:[0,115,315,379,531,557,796,885,935,1104,1339,1394,1485,1518,1672,1719,1786,1902,2003,2213,2383,2436,2486,2530,2654,2705,2783,2888,2975,3039,3101,3154,3214,3228,3668,3883,3935,4301,4369,4609,4654,4749,4891,5111,5265,5966,6038,6176,6287,6683,6951,7004,7067,7279,7909,8394,8938,9043,9165,9838,10066,10526,10918,11168,11663,12055,12759,13106,13372,13628,14203,14681,14762,14886,15028,15121,15301,15411,15505,15721,15799,15859,15947,16001,16225,16369,16496,16760,17099,17135,17200,17882,18396,18597,18649,18711,19143,19384,19836,20146,20166,20209,20349,20385,20449,21287,21557,21603,22217,22348,22493,23102]},
+        {codigo:"FM3-02a",titulo:"La meditación (parte 1 de 2)",duracion:1811.5,audio:"audio/12-FM3-02a.mp3",cap:1,parte:[0,69],hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","dhyan","conciencia"],resumen:"El capítulo más práctico de los cuatro libros: el día tiene 24 horas, hay que dedicar 2.5 a la meditación.",resena:"Viene en dos archivos porque es largo. Mismo capítulo: la reseña es esta para las dos partes.",marcas:[0,210,338,644,797,994,1149,1532,1900,2099,2391,2633,2746,2964,3163,3452,3567,3623,3946,4207,4574,4824,5084,5410,5770,6067,6520,6940,7175,7208,7718,7824,8009,8628,8976,9199,9462,9793,10509,10889,11268,11322,11562,11950,12259,12692,13166,13510,13803,14029,14521,14813,14905,14981,15168,15337,15459,15494,15804,16026,16115,16351,16662,16820,16959,17067,17537,17689,17907]},
+        {codigo:"FM3-02b",titulo:"La meditación (parte 2 de 2)",duracion:1611.36,audio:"audio/13-FM3-02b.mp3",cap:1,parte:[69,134],hashtags:["filosofiadelosmaestros","fmlibro3","meditacion","simran","servicio","conciencia"],resumen:"Cómo meditar cuando no se puede dejar de trabajar. Renunciar al uso manual de las cuentas y girarlas solo con la mente.",resena:"Convierte la meditación en algo que cabe en un día corriente.",marcas:[0,226,528,932,1094,1240,1602,2437,2689,2777,2822,3182,3342,3638,3823,3987,4353,4470,4846,5107,5538,5787,6077,6317,6405,7083,7290,7345,7444,7511,7667,8101,8518,8682,8834,9050,9439,9670,9943,10088,10222,10397,10588,11023,11293,11384,11551,11672,11905,12072,12254,12346,12475,12617,12944,13259,13485,13869,14094,14409,14776,14948,15006,15395,15686]},
+        {codigo:"FM3-03",titulo:"La muerte y el morir en vida",duracion:954.38,audio:"audio/14-FM3-03.mp3",cap:2,hashtags:["filosofiadelosmaestros","fmlibro3","muerte","alma","liberacion","meditacion"],resumen:"No habla de la muerte como final sino como puerta, y de ahí saca la práctica: morir en vida.",resena:"El que aprende a morir en vida deja de temerle a la muerte.",marcas:[0,247,365,842,1402,1632,1685,2291,2502,2712,3242,3542,3720,3760,3901,4023,4361,4637,4865,5255,5520,5694,5832,5901,6137,6797,7279,8023,8070,8282,8505,8717,8766,8849,8986,9099,9350]},
+        {codigo:"FM3-04",titulo:"Las etapas del amor",duracion:731.16,audio:"audio/15-FM3-04.mp3",cap:3,hashtags:["filosofiadelosmaestros","fmlibro3","amor","anhelo","deseo","devocion"],resumen:"Cómo el deseo se va purificando por etapas, desde el querer hasta el anhelo, y qué se deja en cada una.",resena:"No hay atajo: el amor no salta etapas, las atraviesa.",marcas:[0,316,1197,1359,1765,2068,2297,2667,2808,2939,2974,3215,3282,3686,3735,3915,4069,4363,4774,4911,5152,5445,5686,5967,6196,6527,6956,7053,7172]},
+        {codigo:"FM3-05",titulo:"Un amante",duracion:883.1,audio:"audio/16-FM3-05.mp3",cap:4,hashtags:["filosofiadelosmaestros","fmlibro3","amor","devocion","discipulo","alma"],resumen:"La figura que resume todo: el amante. La condición del adorador común es mejor que la del apegado al mundo.",resena:"Distingue al que cumple del que ama, y deja claro cuál de los dos llega.",marcas:[0,601,777,1133,1447,1593,1758,2240,2446,2680,2750,2950,3241,3369,3476,3563,3744,4233,4496,4569,4947,5157,5500,5710,5851,6283,6669,7000,7120,7411,7825,8375,8580]}
+          ]
+        },
+        {
+          id: "fm4", codigo: "FM4",
+          numero: "Libro IV",
+          titulo: "Vínculos hasta el infinito",
+          subtitulo: "El Shabd, el Sat Guru, la protección, la oración, el satsang y la devoción",
+          fuente: "libro4.txt",
+          capitulos: [
+        {codigo:"FM4-01",titulo:"El Señor",duracion:2045.16,audio:"audio/17-FM4-01.mp3",cap:0,hashtags:["filosofiadelosmaestros","fmlibro4","satpurush","verdad","poder","alma"],resumen:"Qué es el Señor, cómo se manifiesta en lo que se ve y por qué no se puede conocer con la inteligencia sola.",resena:"El cimiento de los otros once. Sin esta pregunta bien puesta, lo que sigue se vuelve doctrina.",marcas:[0,711,1174,1284,1448,1570,1970,2018,2845,3104,3540,4942,5257,5411,5988,6384,6602,6862,7183,7230,7540,8179,8223,8774,8810,9099,9506,9987,10903,11421,11441,11717,11935,12131,12167,12214,12346,12668,12706,12739,12968,13457,13486,13881,14018,14071,14483,14727,14838,15221,15319,15590,15726,15951,16525,16621,16691,17070,17258,17749,17924,18295,18650,18975,19125,19223,19300,19414,19458,19572,19621,19692,19718,19847,19887,19961,20021,20100,20169,20328]},
+        {codigo:"FM4-02",titulo:"La corriente del sonido o Shabd",duracion:2975.82,audio:"audio/18-FM4-02.mp3",cap:1,hashtags:["filosofiadelosmaestros","fmlibro4","shabd","naam","creacion","alma"],resumen:"Shabd crea, sostiene y gobierna, y es también la puerta por donde el alma vuelve.",resena:"El capítulo más largo del libro, y el corazón de la serie entera.",marcas:[0,278,568,877,1676,2045,2073,2632,2744,3081,3573,3896,4177,4308,4722,4818,4869,4971,5030,5086,5464,5967,6254,6452,7127,7532,7625,7894,8052,8219,8276,8844,9225,9477,9488,9497,10393,10944,10996,11328,11354,11384,11577,11925,12953,13138,13219,13844,14474,14993,15119,15875,16080,16302,16516,16831,17135,17812,18208,18332,18554,18894,18992,19045,19187,19388,19460,19665,19863,19893,19941,20068,20404,20457,20505,21315,21357,21557,21649,21723,21836,22006,22085,22170,22201,22414,22442,22793,22882,23037,23315,23563,23595,23819,23983,24167,24208,24249,24322,24548,25048,25244,25278,25313,25509,25830,26087,26256,26289,26325,26357,26858,27238,27499,27658,28153,28416,28629,29268,29313]},
+        {codigo:"FM4-03a",titulo:"El maestro o Sat Guru (parte 1 de 2)",duracion:1757.08,audio:"audio/19-FM4-03a.mp3",cap:2,parte:[0,65],hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","santguru","discipulo","verdad"],resumen:"Qué entendemos por gurú y quién es el gurú. Hay muchos que enseñan y pocos que han llegado.",resena:"La primera mitad pone el criterio: qué distingue al Sat Guru del que solo sabe.",marcas:[0,49,364,400,453,649,999,1544,1672,1823,2267,2799,3116,3136,3489,4056,4400,4684,5071,5540,5666,5909,6399,6725,6774,7152,7441,7599,7847,7878,8115,8297,8405,8588,8645,8964,9191,9480,9795,10338,10629,10803,11262,11392,11520,12182,12221,12265,12678,13048,13092,13182,13232,13296,13797,14037,14321,15085,15494,16026,16053,16088,16505,16813,17055]},
+        {codigo:"FM4-03b",titulo:"El maestro o Sat Guru (parte 2 de 2)",duracion:1571.42,audio:"audio/20-FM4-03b.mp3",cap:2,parte:[65,116],hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","kal","maya","liberacion"],resumen:"Para qué sirve: el maestro saca al alma de la prisión de Kal y del engaño de Maya, y la une con el Señor.",resena:"El asistente social que lleva leche a los presos hace una buena obra, pero no los saca de la cárcel. Esa diferencia es todo el capítulo.",marcas:[0,395,673,1027,1559,1785,2018,2256,2759,2859,3130,3444,3652,3911,3966,4643,4761,5122,5388,5825,6418,6465,6948,7080,7475,7530,7831,8074,8093,8426,9448,9793,10372,10675,10747,11053,11102,11196,11592,11607,11770,12069,12768,12879,13038,13269,13388,13655,14470,14950,15488]},
+        {codigo:"FM4-04",titulo:"La protección del maestro",duracion:1852.82,audio:"audio/21-FM4-04.mp3",cap:3,hashtags:["filosofiadelosmaestros","fmlibro4","maestroviviente","entrega","promesa","ego"],resumen:"Subordinar la voluntad propia a la del maestro y entregarse.",resena:"La protección no es que nada malo te pase, es que nada te separa.",marcas:[0,629,1151,1248,1848,2193,2416,2667,2949,3274,3478,3926,4563,4837,5414,5539,5985,7257,7316,7498,7698,8238,8721,9128,9303,9542,9899,10066,10217,10561,10710,11351,11778,12161,12351,12743,12991,13204,13745,14063,14204,14537,14934,15510,16073,16534,16684,16892,17116,17275,17454,17651,18006,18370,18405,18440]},
+        {codigo:"FM4-05",titulo:"La voluntad del Señor y el libre albedrío",duracion:1240.58,audio:"audio/22-FM4-05.mp3",cap:4,hashtags:["filosofiadelosmaestros","fmlibro4","karma","tiempo","verdad","alma"],resumen:"Si Dios lo puede todo, qué queda de lo que decido yo.",resena:"El albedrío existe dentro de la voluntad, y usarlo bien es lo único que está en nuestras manos.",marcas:[0,311,358,402,546,603,1183,1975,2305,2395,2556,2889,3009,3460,4611,4941,5362,5667,5935,6121,6210,6239,6874,7319,7373,7656,7920,8067,8287,8781,9052,9359,9591,9813,9959,10287,10502,10988,11687,11721,11945,12068,12108,12163]},
+        {codigo:"FM4-06a",titulo:"La oración (parte 1 de 2)",duracion:1808.86,audio:"audio/23-FM4-06a.mp3",cap:5,parte:[0,72],hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","duda","devocion"],resumen:"El materialista ve la vida como una máquina movida por fuerzas ciegas: desde ahí, la oración no tiene a quién dirigirse.",resena:"La primera mitad desmonta la objeción y pone las condiciones.",marcas:[0,866,1416,1595,1852,2415,2485,2507,2637,2830,2877,3173,3248,4171,4734,4817,4934,5057,5150,5213,5391,5505,5578,5787,6016,6256,6695,6967,7055,7071,7112,7545,7574,8154,8204,8326,8640,8750,9097,9485,9801,10067,10356,10426,10470,11029,11322,11735,11885,11975,11983,12118,12125,12304,12513,12790,12846,13271,13518,13980,14709,14940,15040,15069,15587,16348,16380,17193,17394,17565,17583,17937]},
+        {codigo:"FM4-06b",titulo:"La oración (parte 2 de 2)",duracion:1741.72,audio:"audio/24-FM4-06b.mp3",cap:5,parte:[72,114],hashtags:["filosofiadelosmaestros","fmlibro4","oracion","fe","devocion","verdad"],resumen:"Si la oración es sincera y se desea de corazón, el Señor la oye y la atiende.",resena:"Cierra con la diferencia entre pedir y orar.",marcas:[0,133,1039,1468,2360,2570,3051,3235,4326,4852,5269,5756,6014,6434,7075,7426,7807,8208,8286,8627,8700,8763,9430,10043,10462,11064,11252,11515,11787,12002,12118,12334,12865,12962,13086,13387,13716,14187,15053,15217,15662,16910]},
+        {codigo:"FM4-07",titulo:"Satsang",duracion:605.5,audio:"audio/25-FM4-07.mp3",cap:6,hashtags:["filosofiadelosmaestros","fmlibro4","satsang","santmat","discipulo","verdad"],resumen:"Sat es verdad y sang es compañía. La verdad mora en los santos y en sus reuniones.",resena:"La compañía no es un consejo, es un método.",marcas:[0,238,246,289,350,458,860,1371,1647,1946,1968,2532,2627,2701,2912,3076,3462,3668,3973,4313,4814,5045,5076,5151,5282,5350,5522,5611,5676]},
+        {codigo:"FM4-08",titulo:"Servicio",duracion:974.82,audio:"audio/26-FM4-08.mp3",cap:7,hashtags:["filosofiadelosmaestros","fmlibro4","seva","servicio","ego","devocion"],resumen:"Servir al maestro, servir a los suyos, servir sin esperar.",resena:"El servicio que se cobra ya no es servicio.",marcas:[0,474,989,1285,1334,1523,1653,1986,2118,2359,2485,2551,2577,2849,2933,2967,3155,3304,3418,3648,3757,4023,4047,4187,4386,4547,4831,5194,5622,5933,6227,6447,6512,6811,6940,7166,7341,7400,7647,7778,8022,8233,8594,8829,9291,9540]},
+        {codigo:"FM4-09",titulo:"La devoción",duracion:2124.78,audio:"audio/27-FM4-09.mp3",cap:8,hashtags:["filosofiadelosmaestros","fmlibro4","devocion","amor","anhelo","alma"],resumen:"La devoción no hay que fabricarla: ya está, hay que descubrir hacia dónde apunta.",resena:"Temor, afecto y anhelo son sus formas.",marcas:[0,214,501,754,1234,1515,1786,2171,2538,2674,2771,2954,3466,4059,4159,4339,4362,4800,4957,5318,5584,5755,6039,6156,6218,6670,6903,6926,7152,7840,8144,8608,8909,9163,9319,9808,10250,10354,10391,10727,10885,11124,11281,11409,11602,11931,12038,12067,12321,12433,12778,13016,13178,13617,13945,14019,14352,14496,14886,15058,15759,16198,16532,16893,16931,17216,17503,17611,17799,18074,18296,18514,18672,18781,18868,19299,19633,20068,20296,20427,20558,20672,20995]},
+        {codigo:"FM4-10",titulo:"Temor, afecto y adoración",duracion:775.08,audio:"audio/28-FM4-10.mp3",cap:9,hashtags:["filosofiadelosmaestros","fmlibro4","miedo","amor","devocion","deseo"],resumen:"El temor, que parece lo contrario de la devoción, también puede ser su puerta.",resena:"De ahí pasa al afecto y a la adoración, que son el mismo impulso ya limpio.",marcas:[0,195,464,765,996,1229,1434,2378,2432,2458,2523,2728,3003,3791,4312,4642,5186,5568,5720,5885,6005,6158,6281,6493,6892,7027,7552]},
+        {codigo:"FM4-11",titulo:"Anhelo intenso",duracion:987.02,audio:"audio/29-FM4-11.mp3",cap:10,hashtags:["filosofiadelosmaestros","fmlibro4","anhelo","amor","deseo","devocion"],resumen:"Viraj, anhelo intenso, es el estado de amor activo. El amante no quiere perder de vista al amado ni por un momento.",resena:"Uno acerca, el otro ata.",marcas:[0,389,662,940,1212,1545,1822,2127,2309,2663,2898,2999,3200,3504,3957,4316,4582,4893,5008,5553,5672,5978,6604,6930,7219,7581,7598,8050,8256,8837,9060,9364,9462,9534,9760]},
+        {codigo:"FM4-12",titulo:"Los resultados del amor",duracion:1646.14,audio:"audio/30-FM4-12.mp3",cap:11,hashtags:["filosofiadelosmaestros","fmlibro4","amor","devocion","alma","liberacion"],resumen:"San Juan viejo, incapaz de andar, repetía solo una frase: amaos los unos a los otros.",resena:"El final de la Filosofía y el resumen de la obra entera.",marcas:[0,331,741,1028,1452,1674,2095,2399,2611,2889,3055,3185,3466,3534,3808,4222,4668,4776,5017,5466,5954,6168,6346,6548,6679,7112,7555,7641,7911,8109,8238,8371,8795,9037,9221,9261,9320,9384,9532,9653,9730,9821,9888,9954,10024,10127,10240,10385,10509,10664,10756,10895,10933,11053,11107,11186,11268,11292,11371,11392,11488,11570,11655,11681,11735,11891,11944,12080,12113,12176,12456,12618,12730,12826,12917,13090,13150,13272,13956,14066,14115,14215,14459,14521,14596,14890,15035,15494,15802,15830,15975,16221,16366,16430]}
+          ]
+        }
+      ]
+    }
+  ]
 };
 
+// ============================================================
+// CATÁLOGO DERIVADO — se construye desde el manifiesto, no se edita
+// ============================================================
+const ALL = [];
+const BY_CODE = new Map();
+MANIFEST.colecciones.forEach(col => col.libros.forEach(lib => lib.capitulos.forEach(cap => {
+  const entry = Object.assign({}, cap, { coleccion: col, libro: lib, fuente: cap.fuente || lib.fuente });
+  ALL.push(entry);
+  BY_CODE.set(cap.codigo, entry);
+})));
+
+// ============================================================
+// UTILIDADES
+// ============================================================
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+}
+function fmtHoras(sec) {
+  const total = Math.round(sec / 60);
+  const h = Math.floor(total / 60), m = total % 60;
+  if (!h) return m + ' min';
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+// ============================================================
+// ALMACENAMIENTO — nunca silencioso
+// ============================================================
+const Store = {
+  available: true,
+  lastError: '',
+  read(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw == null) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      this.lastError = e && e.name === 'QuotaExceededError' ? 'cuota' : 'lectura';
+      return fallback;
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      this.available = true;
+      return true;
+    } catch (e) {
+      this.available = false;
+      this.lastError = e && (e.name === 'QuotaExceededError' || e.code === 22) ? 'cuota' : 'bloqueado';
+      Notices.storage(this.lastError);
+      return false;
+    }
+  },
+  remove(key) { try { localStorage.removeItem(key); } catch (e) { /* nada */ } }
+};
+
+// ============================================================
+// AVISOS — visibles, con acción y cierre
+// ============================================================
+const Notices = {
+  el: null,
+  storageShown: false,
+  show({ title, text, kind = 'error', actions = [], sticky = false, id = '' }) {
+    this.hide();
+    const el = document.createElement('div');
+    el.className = 'notice' + (kind === 'info' ? ' info' : '');
+    el.innerHTML = `<div class="notice-body"><div class="notice-title">${esc(title)}</div><div class="notice-text">${esc(text)}</div><div class="notice-actions"></div></div><button class="notice-close" aria-label="Cerrar">×</button>`;
+    const box = el.querySelector('.notice-actions');
+    actions.forEach(a => {
+      const b = document.createElement('button');
+      b.className = 'notice-btn';
+      b.textContent = a.label;
+      b.addEventListener('click', () => { if (a.close !== false) Notices.hide(); a.run(); });
+      box.appendChild(b);
+    });
+    el.querySelector('.notice-close').addEventListener('click', () => this.hide());
+    document.body.appendChild(el);
+    this.el = el;
+    if (!sticky) setTimeout(() => { if (this.el === el) this.hide(); }, kind === 'error' ? 14000 : 6000);
+  },
+  hide() { if (this.el) { this.el.remove(); this.el = null; } },
+  storage(kind) {
+    if (this.storageShown) return;
+    this.storageShown = true;
+    this.show({
+      title: 'No se pudo guardar en este navegador',
+      text: kind === 'cuota'
+        ? 'El almacenamiento del navegador está lleno. Las capturas y las marcas de esta sesión siguen aquí, pero se pierden al cerrar. Exportalas para conservarlas.'
+        : 'El navegador bloqueó el almacenamiento local (modo privado o permisos). Las capturas y marcas de esta sesión se pierden al cerrar: exportalas para conservarlas.',
+      kind: 'error',
+      sticky: true,
+      actions: [{ label: 'Exportar capturas', run: () => Captures.exportJSON(), close: false }, { label: 'Entendido' }]
+    });
+  }
+};
+
+function flash(msg, kind) {
+  const el = document.createElement('div');
+  el.className = 'study-flash';
+  el.textContent = msg;
+  if (kind === 'error') { el.style.background = 'var(--danger)'; el.style.color = '#fff'; }
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+
+// ============================================================
+// PORTADAS SVG — código, título y marca de la colección
+// ============================================================
+function escXml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+function wrapTitle(title, maxChars, maxLines) {
+  const words = String(title || '').split(/\s+/).filter(Boolean);
+  if (!words.length) return [''];
+  const lines = [];
+  let cur = '', i = 0;
+  while (i < words.length && lines.length < maxLines) {
+    const w = words[i];
+    if (!cur) { cur = w; i++; }
+    else if ((cur + ' ' + w).length <= maxChars) { cur += ' ' + w; i++; }
+    else { lines.push(cur); cur = ''; }
+  }
+  if (cur) lines.push(cur);
+  // equilibrar dos líneas: evitar que la segunda quede con una sola palabra
+  if (lines.length === 2 && lines[1].length < maxChars * 0.55 && i >= words.length) {
+    let best = null;
+    for (let cut = 1; cut < words.length; cut++) {
+      const a = words.slice(0, cut).join(' '), b = words.slice(cut).join(' ');
+      if (a.length > maxChars || b.length > maxChars) continue;
+      const diff = Math.abs(a.length - b.length);
+      if (!best || diff < best.diff) best = { a, b, diff };
+    }
+    if (best) { lines[0] = best.a; lines[1] = best.b; }
+  }
+  if (i < words.length) {
+    const last = lines[lines.length - 1] || '';
+    lines[lines.length - 1] = (last.length >= maxChars ? last.slice(0, maxChars - 1).trim() : last) + '…';
+  }
+  return lines;
+}
+function makeCover(o) {
+  const W = 1200, H = 675;
+  const isBook = o.kind === 'book';
+  const codeSize = isBook ? 166 : 132;
+  const titleSize = isBook ? 52 : 43;
+  const maxChars = isBook ? 20 : 28;
+  const lines = wrapTitle(o.title || '', maxChars, 2);
+  const code = escXml(o.code || '');
+  const kicker = escXml((o.kicker || '').toUpperCase());
+  const footer = escXml((o.footer || '').toUpperCase());
+  const codeY = isBook ? 352 : 340;
+  const titleTop = codeY + (isBook ? 92 : 86);
+  const titleSvg = lines.map((l, i) =>
+    `<text x="600" y="${titleTop + i * (titleSize + 8)}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="${titleSize}" fill="#e6dfd0" fill-opacity="0.94">${escXml(l)}</text>`
+  ).join('');
+  const horizon = [0, 1, 2, 3].map(i => {
+    const y = 536 + i * 22;
+    const op = (0.16 - i * 0.033).toFixed(3);
+    return `<rect x="${330 + i * 22}" y="${y}" width="${540 - i * 44}" height="1.5" fill="#d4a017" fill-opacity="${op}"/>`;
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202b"/><stop offset="0.62" stop-color="#101720"/><stop offset="1" stop-color="#0a0e13"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#d4a017" stop-opacity="0.16"/><stop offset="1" stop-color="#d4a017" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<rect width="${W}" height="${H}" fill="url(#glow)"/>
+<circle cx="600" cy="330" r="300" fill="none" stroke="#d4a017" stroke-opacity="0.05" stroke-width="1.5"/>
+<circle cx="600" cy="330" r="238" fill="none" stroke="#d4a017" stroke-opacity="0.08" stroke-width="1.5"/>
+<circle cx="600" cy="330" r="182" fill="none" stroke="#d4a017" stroke-opacity="0.11" stroke-width="1.5"/>
+${horizon}
+<text x="600" y="96" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="26" letter-spacing="6" fill="#d4a017" fill-opacity="0.6">${kicker}</text>
+<text x="600" y="${codeY}" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="${codeSize}" font-weight="600" letter-spacing="3" fill="#d4a017">${code}</text>
+${titleSvg}
+<text x="600" y="632" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="19" letter-spacing="5" fill="#8b949e" fill-opacity="0.8">${footer}</text>
+</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/\n/g, ''));
+}
+
+// ============================================================
+// CHIPS
+// ============================================================
+const CHIPS = [
+  { label: '#amor', q: 'amor' }, { label: '#shabd', q: 'shabd' }, { label: '#karma', q: 'karma' },
+  { label: '#maestro viviente', q: 'maestro viviente' }, { label: '#muerte', q: 'muerte' },
+  { label: '#meditación', q: 'meditacion' }, { label: '#oración', q: 'oracion' },
+  { label: '#servicio', q: 'servicio seva' }, { label: '#devoción', q: 'devocion' },
+  { label: '#satsang', q: 'satsang' }, { label: '#creación', q: 'creacion' },
+  { label: '#alma', q: 'alma' }, { label: '#maya', q: 'maya' }, { label: '#verdad', q: 'verdad' }
+];
+function renderChips() {
+  const el = $('#chips');
+  el.innerHTML = CHIPS.map(c => `<button class="chip" data-q="${esc(c.q)}">${esc(c.label)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+    $('#searchInput').value = btn.dataset.q;
+    Search.run(btn.dataset.q);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+}
+
+// ============================================================
+// CATÁLOGO — se dibuja desde el manifiesto
+// ============================================================
+function renderCatalog() {
+  const container = $('#booksContainer');
+  container.innerHTML = '';
+  MANIFEST.colecciones.forEach(col => {
+    col.libros.forEach(lib => {
+      const el = document.createElement('div');
+      el.className = 'book';
+      el.dataset.book = lib.id;
+      const cover = makeCover({ kind: 'book', code: lib.codigo, title: lib.titulo, kicker: lib.numero, footer: col.marca });
+      el.innerHTML = `
+        <div class="book-head">
+          <div class="book-cover"><img src="${cover}" alt="${esc(lib.titulo)}"></div>
+          <div class="book-info">
+            <div class="book-numero">${esc(lib.numero)} · ${esc(lib.codigo)}</div>
+            <div class="book-title">${esc(lib.titulo)}</div>
+            <div class="book-author">${esc(MANIFEST.obra.autor)}</div>
+            <div class="book-sub">${esc(lib.subtitulo)}</div>
+          </div>
+          <div class="book-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        </div>
+        <div class="book-body"></div>`;
+      const body = el.querySelector('.book-body');
+      lib.capitulos.forEach(cap => body.appendChild(renderChapter(cap, lib, col)));
+      el.querySelector('.book-head').addEventListener('click', () => el.classList.toggle('open'));
+      container.appendChild(el);
+    });
+  });
+  $('#catalogCount').textContent = `${ALL.length} audios`;
+  const first = container.querySelector('.book');
+  if (first) first.classList.add('open');
+}
+
+function renderChapter(cap, lib, col) {
+  const el = document.createElement('div');
+  el.className = 'chapter';
+  el.dataset.code = cap.codigo;
+  const img = makeCover({ kind: 'chapter', code: cap.codigo, title: cap.titulo, kicker: lib.numero, footer: col.marca });
+  el.innerHTML = `
+    <div class="chapter-thumb" data-play="${esc(cap.codigo)}">
+      <img src="${img}" alt="${esc(cap.titulo)}">
+      <div class="overlay"><div class="play-glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </div>
+    <div class="chapter-body">
+      <div class="chapter-meta">
+        <span class="chapter-code">${esc(cap.codigo)}</span>
+        <span class="chapter-duration">${fmtTime(cap.duracion)}</span>
+        <span class="chapter-book">${esc(lib.titulo)} · <b>${esc(MANIFEST.obra.autor)}</b></span>
+      </div>
+      <div class="chapter-title">${esc(cap.titulo)}</div>
+      <div class="chapter-resumen">${esc(cap.resumen)}</div>
+      <div class="chapter-resena">${esc(cap.resena)}</div>
+      <div class="chapter-actions">
+        <div class="chapter-hashtags">${cap.hashtags.map(t => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('')}</div>
+        <button class="btn btn-ghost" data-resena="${esc(cap.codigo)}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Reseña
+        </button>
+        <button class="btn btn-primary" data-play="${esc(cap.codigo)}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Escuchar
+        </button>
+        <button class="btn btn-ghost" data-study="${esc(cap.codigo)}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Estudiar
+        </button>
+      </div>
+    </div>`;
+  el.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Player.playSingle(cap.codigo); }));
+  el.querySelector(`[data-resena="${cap.codigo}"]`).addEventListener('click', () => el.querySelector('.chapter-resena').classList.toggle('open'));
+  el.querySelectorAll('.tag').forEach(tag => tag.addEventListener('click', () => {
+    $('#searchInput').value = tag.dataset.tag;
+    Search.run(tag.dataset.tag);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  el.querySelector(`[data-study="${cap.codigo}"]`).addEventListener('click', e => {
+    e.stopPropagation();
+    Study.open(cap.codigo);
+  });
+  return el;
+}
+
+// ============================================================
+// BUSCADOR — AND por defecto, título primero, sin acentos
+// ============================================================
+const Search = {
+  mode: 'and',
+  results: [],
+  index: [],
+  build() {
+    this.index = ALL.map(cap => ({
+      cap,
+      title: norm(cap.titulo),
+      tags: norm(cap.hashtags.join(' ')),
+      body: norm(cap.resumen + ' ' + cap.resena),
+      book: norm(cap.libro.titulo)
+    }));
+  },
+  score(entry, tokens, full) {
+    let score = 0;
+    const fields = new Set();
+    let matchedAll = true;
+    if (full && entry.title.includes(full)) { score += 140; fields.add('título'); }
+    else if (full && entry.body.includes(full)) { score += 25; }
+    tokens.forEach(tok => {
+      let hit = 0;
+      if (entry.title.includes(tok)) {
+        hit = 60; fields.add('título');
+        if (new RegExp('(^|[^a-z0-9])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(entry.title)) hit += 30;
+      } else if (entry.tags.includes(tok)) { hit = 26; fields.add('etiqueta'); }
+      else if (entry.body.includes(tok)) { hit = 12; fields.add('texto'); }
+      else if (entry.book.includes(tok)) { hit = 8; fields.add('libro'); }
+      if (!hit) matchedAll = false;
+      score += hit;
+    });
+    if (matchedAll) score += 15;
+    return { score, fields: [...fields], matchedAll };
+  },
+  run(query) {
+    const raw = String(query || '').trim();
+    const full = norm(raw);
+    const panel = $('#searchPanel');
+    const catalog = $('#catalogSection');
+    if (!full) {
+      panel.classList.remove('active');
+      catalog.style.display = '';
+      this.results = [];
+      return;
+    }
+    catalog.style.display = 'none';
+    panel.classList.add('active');
+    const tokens = full.split(/\s+/).filter(t => t.length >= 2);
+    if (!tokens.length) { $('#searchResults').innerHTML = ''; return; }
+    const scored = [];
+    this.index.forEach(entry => {
+      const r = this.score(entry, tokens, full);
+      const keep = this.mode === 'and' ? r.matchedAll : r.score > 0;
+      if (keep) scored.push({ cap: entry.cap, score: r.score, fields: r.fields });
+    });
+    scored.sort((a, b) => b.score - a.score || a.cap.codigo.localeCompare(b.cap.codigo));
+    this.results = scored;
+    const n = scored.length;
+    $('#searchIntroTitle').textContent = tokens.length === 1 ? `Tema: «${raw}»` : `Correlación: ${tokens.map(t => `«${t}»`).join(' · ')}`;
+    $('#searchIntroSub').textContent = n === 0
+      ? (this.mode === 'and' ? 'Ningún capítulo reúne todas esas palabras. Probá con «cualquiera».' : 'Ningún capítulo coincide con esa combinación.')
+      : `${n} capítulo${n === 1 ? '' : 's'} · ${this.mode === 'and' ? 'todas las palabras' : 'cualquiera de las palabras'} · ordenados por título, después texto`;
+    const resEl = $('#searchResults');
+    if (n === 0) {
+      resEl.innerHTML = `<div class="search-empty"><div class="search-empty-icon">∅</div><div>Prueba con otras palabras: <b>amor</b>, <b>muerte</b>, <b>maestro</b>, <b>karma</b>, <b>shabd</b>, <b>devoción</b>…</div></div>`;
+      return;
+    }
+    resEl.innerHTML = scored.map((r, i) => {
+      const c = r.cap;
+      return `<div class="search-result" data-code="${esc(c.codigo)}">
+        <div class="search-result-rank">${i + 1}</div>
+        <div class="search-result-body">
+          <div class="search-result-code">${esc(c.codigo)} · ${esc(c.libro.numero)}</div>
+          <div class="search-result-title">${esc(c.titulo)}</div>
+          <div class="chapter-book" style="margin-bottom:3px">${esc(c.libro.titulo)} · <b>${esc(MANIFEST.obra.autor)}</b></div>
+          <div class="search-result-resumen">${esc(c.resumen)}</div>
+          <div class="search-fields">${r.fields.map(f => `<span class="match-pill">${esc(f)}</span>`).join('')}</div>
+        </div>
+        <button class="search-result-play" data-play="${esc(c.codigo)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>`;
+    }).join('');
+    resEl.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => Player.playFromSearch(b.dataset.play)));
+  },
+  setMode(mode) {
+    this.mode = mode;
+    $$('.search-mode').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    if ($('#searchInput').value.trim()) this.run($('#searchInput').value);
+  }
+};
+
+// ============================================================
+// REPRODUCTOR
+// ============================================================
+const audio = new Audio();
+audio.preload = 'metadata';
+const state = {
+  current: null, queue: [], queueIndex: -1,
+  isPlaying: false, isDemo: false, demoTime: 0, demoDuration: 0, demoTimer: null
+};
+const Media = {
+  get t() { return state.isDemo ? state.demoTime : (audio.currentTime || 0); },
+  get dur() {
+    if (state.isDemo) return state.demoDuration;
+    if (isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return state.current ? state.current.duracion : 0;
+  },
+  seek(t) {
+    const target = Math.max(0, Number(t) || 0);
+    if (state.isDemo) { state.demoTime = Math.min(target, state.demoDuration || target); }
+    else { try { audio.currentTime = target; } catch (e) { /* aún sin metadata */ } }
+  }
+};
+
+const Player = {
+  get(code) { return BY_CODE.get(code) || null; },
+  playSingle(code) {
+    const cap = this.get(code);
+    if (!cap) return;
+    state.queue = [cap];
+    state.queueIndex = 0;
+    this.load();
+    this.open();
+  },
+  playFromSearch(code) {
+    if (Search.results.length === 0) return this.playSingle(code);
+    const q = Search.results.map(r => r.cap);
+    const idx = q.findIndex(c => c.codigo === code);
+    state.queue = q;
+    state.queueIndex = idx >= 0 ? idx : 0;
+    this.load();
+    this.open();
+  },
+  playAllSearch() {
+    if (Search.results.length === 0) return;
+    state.queue = Search.results.map(r => r.cap);
+    state.queueIndex = 0;
+    this.load();
+    this.open();
+  },
+  load() {
+    const cap = state.queue[state.queueIndex];
+    if (!cap) return;
+    state.current = cap;
+    $('#playerCode').innerHTML = `${esc(cap.codigo)} <span class="demo-badge" id="demoBadge" style="display:none">audio no disponible</span>`;
+    $('#playerTitle').textContent = cap.titulo;
+    $('#playerBook').textContent = `${MANIFEST.obra.autor} · ${cap.libro.titulo}`;
+    $('#playerThumb').innerHTML = `<img src="${makeCover({ kind: 'chapter', code: cap.codigo, title: cap.titulo, kicker: cap.libro.numero, footer: cap.coleccion.marca })}" alt="">`;
+    $('#playerProgressFill').style.width = '0%';
+    this.stopDemo();
+    state.isDemo = false;
+    audio.src = cap.audio;
+    audio.load();
+    audio.play().then(() => {
+      state.isPlaying = true;
+      this.updateIcon();
+      this.markPlaying(cap.codigo);
+    }).catch(() => {
+      this.startDemo(cap);
+    });
+    this.renderQueue();
+    this.updateMarkers();
+    if (Study.isOpen()) Study.reload();
+    updatePlayerTime();
+  },
+  startDemo(cap) {
+    state.isDemo = true;
+    state.isPlaying = true;
+    state.demoDuration = cap.duracion || 60;
+    state.demoTime = 0;
+    const badge = $('#demoBadge');
+    if (badge) badge.style.display = 'inline-block';
+    this.updateIcon();
+    this.markPlaying(cap.codigo);
+    clearInterval(state.demoTimer);
+    state.demoTimer = setInterval(() => {
+      if (!state.isPlaying) return;
+      state.demoTime += 0.1;
+      const pct = Math.min(100, (state.demoTime / state.demoDuration) * 100);
+      $('#playerProgressFill').style.width = pct + '%';
+      if (state.demoTime >= state.demoDuration) { this.stopDemo(); this.next(); }
+    }, 100);
+  },
+  stopDemo() {
+    state.isDemo = false;
+    clearInterval(state.demoTimer);
+    state.demoTimer = null;
+    state.demoTime = 0;
+  },
+  updateIcon() {
+    const icon = $('#playIcon');
+    if (icon) icon.innerHTML = state.isPlaying ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  },
+  markPlaying(code) {
+    $$('.chapter.playing').forEach(el => el.classList.remove('playing'));
+    const el = document.querySelector(`.chapter[data-code="${code}"]`);
+    if (el) el.classList.add('playing');
+  },
+  updateMarkers() {
+    const code = state.current ? state.current.codigo : null;
+    $$('.queue-item').forEach(el => el.classList.toggle('current', el.dataset.code === code));
+  },
+  toggle() {
+    if (!state.current) return;
+    if (state.isDemo) {
+      state.isPlaying = !state.isPlaying;
+      this.updateIcon();
+      return;
+    }
+    if (audio.paused) {
+      audio.play().then(() => { state.isPlaying = true; this.updateIcon(); }).catch(() => {});
+    } else {
+      audio.pause();
+      state.isPlaying = false;
+      this.updateIcon();
+    }
+  },
+  next() {
+    if (state.queueIndex < state.queue.length - 1) {
+      state.queueIndex++;
+      this.load();
+    } else {
+      state.isPlaying = false;
+      this.updateIcon();
+      this.stopDemo();
+    }
+  },
+  prev() {
+    if (state.queueIndex > 0) { state.queueIndex--; this.load(); }
+  },
+  renderQueue() {
+    $('#qCount').textContent = state.queue.length;
+    $('#queueInfo').textContent = `${state.queueIndex + 1} / ${state.queue.length}`;
+    const list = $('#queueList');
+    list.innerHTML = state.queue.map((cap, i) => `
+      <div class="queue-item" data-idx="${i}" data-code="${esc(cap.codigo)}">
+        <div class="queue-item-num">${i + 1}</div>
+        <div class="queue-item-title">${esc(cap.titulo)}</div>
+        <div class="queue-item-code">${esc(cap.codigo)}</div>
+      </div>`).join('');
+    list.querySelectorAll('.queue-item').forEach(el => el.addEventListener('click', () => {
+      state.queueIndex = Number(el.dataset.idx);
+      this.load();
+    }));
+    this.updateMarkers();
+  },
+  open() { $('#player').classList.add('active'); }
+};
+
+function updatePlayerTime() {
+  if (!state.current) return;
+  const cur = Media.t;
+  const dur = Media.dur || state.current.duracion;
+  const el = $('#playerTime');
+  if (el) el.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+}
+
+audio.addEventListener('timeupdate', () => {
+  if (state.isDemo) return;
+  if (audio.duration) {
+    $('#playerProgressFill').style.width = (audio.currentTime / audio.duration) * 100 + '%';
+  }
+});
+audio.addEventListener('play', () => { state.isPlaying = true; Player.updateIcon(); });
+audio.addEventListener('pause', () => { state.isPlaying = false; Player.updateIcon(); });
+audio.addEventListener('ended', () => { if (!state.isDemo) Player.next(); });
+audio.addEventListener('error', () => {
+  if (state.isDemo) return;
+  if (state.current) {
+    Notices.show({
+      title: 'No se pudo abrir el audio',
+      text: `El archivo ${state.current.audio} no respondió. Se muestra el capítulo en modo demo (tiempo simulado) para que puedas leer y capturar igual.`,
+      kind: 'error'
+    });
+    Player.startDemo(state.current);
+  }
+});
+audio.addEventListener('loadedmetadata', updatePlayerTime);
+setInterval(updatePlayerTime, 250);
+
+// ============================================================
+// TEXTO — bajo demanda, sin localStorage, con errores visibles
+// ============================================================
+class TextError extends Error {}
+
 function splitChapters(text) {
-  // Dividir por línea que empieza con "CAPÍTULO"
-  const parts = text.split(/^CAPÍTULO\b[^\n]*\n/gm);
+  const parts = String(text).split(/^CAP[IÍ]TULO\b[^\n]*\n/gim);
   return parts.slice(1).map(p => {
     const lines = p.split(/\n/);
-    // Buscar la primera línea con texto normal (no todo mayúsculas = título)
     let start = 0;
     for (let i = 0; i < lines.length; i++) {
       if (/[a-záéíóúñü]/.test(lines[i])) { start = i; break; }
@@ -453,933 +1193,830 @@ function splitChapters(text) {
     return lines.slice(start).join('\n').trim();
   });
 }
-
 function parseParagraphs(text) {
-  // Primero intentar por bloques (líneas en blanco)
-  let paras = text.split(/\n\s*\n+/).map(b => b.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  // Si salen pocos párrafos, intentar por línea
-  if (paras.length < 5) {
-    paras = text.split(/\n/).map(l => l.trim()).filter(Boolean);
+  const src = String(text);
+  // 1) párrafos ya separados por línea en blanco (textos del libro en PDF)
+  const blocks = src.split(/\n\s*\n+/)
+    .map(b => b.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(b => b && !/^\d{1,4}$/.test(b));
+  if (blocks.length >= 5) return blocks.filter(p => p.length >= 20);
+  // 2) respaldo: unir renglones duros de un .txt sin líneas en blanco
+  const closes = /[.:;!?…»”"'’\)\]]$/;
+  const dialog = /^[—–-]\s/;
+  const isHeading = l => l.length < 80 && l === l.toUpperCase() && !/[a-záéíóúñü]/.test(l) && /[A-ZÁÉÍÓÚÑ]{3}/.test(l);
+  const lines = src.split(/\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l && !/^\d{1,4}$/.test(l));
+  let paras = [], cur = null;
+  for (const line of lines) {
+    if (isHeading(line)) { if (cur) { paras.push(cur); cur = null; } paras.push({ text: line, n: 1 }); continue; }
+    if (!cur) { cur = { text: line, n: 1 }; continue; }
+    if (closes.test(cur.text) || dialog.test(line)) { paras.push(cur); cur = { text: line, n: 1 }; }
+    else { cur.text += ' ' + line; cur.n++; }
   }
-  // Filtrar números de página sueltos
-  paras = paras.filter(p => !/^\d{1,4}$/.test(p));
-  // Filtrar muy cortos
-  paras = paras.filter(p => p.length >= 20);
-  return paras;
+  if (cur) paras.push(cur);
+  for (let i = 0; i < paras.length - 1; i++) {
+    if (paras[i] && paras[i].n === 1 && paras[i].text.length > 70 && paras[i].text.length + paras[i + 1].text.length < 900) {
+      paras[i + 1] = { text: paras[i].text + ' ' + paras[i + 1].text, n: paras[i].n + paras[i + 1].n };
+      paras[i] = null;
+    }
+  }
+  return paras.filter(Boolean).map(p => p.text).filter(p => p.length >= 20);
 }
 
-async function loadTxtFiles(files) {
-  let loaded = 0, total = 0;
-  for (const file of files) {
-    const text = await file.text();
-    const base = file.name.toLowerCase().replace('.txt', '').replace(/[^a-z0-9]/g, '');
-    // Detectar a qué libro pertenece
-    let bookKey = null;
-    for (const k of Object.keys(BOOK_MAP)) {
-      const n = k.replace('libro', '');
-      if (base.includes(k) || base === n || base === 'book' + n || base.includes('libro' + n)) {
-        bookKey = k; break;
+const Texts = {
+  cache: {},      // código de capítulo -> párrafos
+  sources: {},    // archivo fuente -> promesa de texto
+  manual: {},     // archivo fuente -> texto cargado a mano
+  async fetchSource(fuente) {
+    if (this.manual[fuente] != null) return this.manual[fuente];
+    if (this.sources[fuente]) return this.sources[fuente];
+    const p = (async () => {
+      let res;
+      try {
+        res = await fetch(fuente, { cache: 'no-cache' });
+      } catch (e) {
+        throw new TextError(`El navegador no dejó leer ${fuente}. Si abriste el archivo con doble clic (file://), servílo desde un servidor o cargá el .txt a mano.`);
       }
+      if (!res.ok) throw new TextError(`El servidor respondió ${res.status} al pedir ${fuente}.`);
+      return await res.text();
+    })();
+    this.sources[fuente] = p;
+    p.catch(() => { delete this.sources[fuente]; });
+    return p;
+  },
+  async paragraphs(cap) {
+    if (this.cache[cap.codigo]) return this.cache[cap.codigo];
+    let paras;
+    if (cap.texto) {
+      const raw = await this.fetchSource(cap.texto);
+      paras = parseParagraphs(raw);
+    } else {
+      const raw = await this.fetchSource(cap.fuente);
+      const chapters = splitChapters(raw);
+      const idx = cap.cap != null ? cap.cap : 0;
+      if (!chapters[idx]) throw new TextError(`En ${cap.fuente} no hay un capítulo número ${idx + 1}.`);
+      paras = parseParagraphs(chapters[idx]);
+      if (cap.parte) paras = paras.slice(cap.parte[0], cap.parte[1]);
     }
-    if (!bookKey) {
-      console.warn('No se reconoció el libro:', file.name);
-      continue;
-    }
-    const chapters = splitChapters(text);
-    const codes = BOOK_MAP[bookKey];
-    chapters.forEach((chapText, i) => {
-      if (codes[i]) {
-        TEXTS[codes[i]] = parseParagraphs(chapText);
-        loaded++;
-      }
-      total++;
-    });
-  }
-  // Duplicar a/b
-  if (TEXTS['FM3-02a']) TEXTS['FM3-02b'] = TEXTS['FM3-02a'];
-  if (TEXTS['FM4-03a']) TEXTS['FM4-03b'] = TEXTS['FM4-03a'];
-  if (TEXTS['FM4-06a']) TEXTS['FM4-06b'] = TEXTS['FM4-06a'];
-
-  saveTexts();
-  return { loaded, total };
-}
-
-// ============================================================
-// STATE
-// ============================================================
-const state = {
-  query:'', results:[], current:null, queue:[], queueIndex:-1,
-  isPlaying:false, isDemo:false, demoTime:0, demoDuration:0, demoTimer:null
+    if (!paras.length) throw new TextError(`El capítulo ${cap.codigo} quedó sin párrafos al leer ${cap.fuente}.`);
+    this.cache[cap.codigo] = paras;
+    return paras;
+  },
+  forget() { this.cache = {}; }
 };
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const normalize = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const parseDuration = str => { if(!str||str==='—') return 0; const [m,s]=str.split(':').map(Number); return (m||0)*60+(s||0); };
-const fmtTime = sec => { sec=Math.max(0,Math.floor(sec)); return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
-
 // ============================================================
-// IMAGEN PLACEHOLDER (SVG)
+// SINCRONÍA — marcas del manifiesto + marcas manuales
 // ============================================================
-function makeCover(code, big=false){
-  const w = big?1600:1200, h = big?900:675;
-  const gsize = big?260:160;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'><defs><radialGradient id='bg' cx='50%' cy='45%' r='75%'><stop offset='0%' stop-color='#1e2833'/><stop offset='100%' stop-color='#0d1117'/></radialGradient></defs><rect width='${w}' height='${h}' fill='url(#bg)'/><circle cx='${w/2}' cy='${h*0.45}' r='${big?220:140}' fill='none' stroke='#d4a017' stroke-opacity='0.12' stroke-width='1'/><circle cx='${w/2}' cy='${h*0.45}' r='${big?150:95}' fill='none' stroke='#d4a017' stroke-opacity='0.22' stroke-width='1'/><text x='${w/2}' y='${h*0.45+gsize*0.34}' text-anchor='middle' font-family='Georgia,serif' font-size='${gsize}' fill='#d4a017' fill-opacity='0.65'>◉</text><rect x='40' y='40' width='${w-80}' height='${h-80}' fill='none' stroke='#d4a017' stroke-opacity='0.18' stroke-width='1'/><text x='60' y='${h-48}' font-family='monospace' font-size='${big?42:26}' fill='#d4a017' fill-opacity='0.7' letter-spacing='2'>${code}</text><text x='${w-60}' y='${h-48}' text-anchor='end' font-family='monospace' font-size='${big?22:14}' fill='#d4a017' fill-opacity='0.35' letter-spacing='3'>SANT MAT SHABD</text></svg>`;
-  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
-}
-
-// ============================================================
-// CHIPS
-// ============================================================
-const CHIPS = [
-  {label:'#amor',q:'amor'},{label:'#shabd',q:'shabd'},{label:'#karma',q:'karma'},
-  {label:'#maestro viviente',q:'maestro viviente'},{label:'#muerte',q:'muerte'},
-  {label:'#meditación',q:'meditacion'},{label:'#oración',q:'oracion'},
-  {label:'#servicio',q:'servicio seva'},{label:'#devoción',q:'devocion'},
-  {label:'#satsang',q:'satsang'},{label:'#creación',q:'creacion'},
-  {label:'#alma',q:'alma'},{label:'#maya',q:'maya'},{label:'#verdad',q:'verdad'}
-];
-
-function renderChips(){
-  const el = $('#chips');
-  el.innerHTML = CHIPS.map(c => `<button class="chip" data-q="${c.q}">${c.label}</button>`).join('');
-  el.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
-    $('#searchInput').value = btn.dataset.q;
-    performSearch(btn.dataset.q);
-    window.scrollTo({top:0,behavior:'smooth'});
-  }));
-}
-
-// ============================================================
-// CATALOG
-// ============================================================
-function renderCatalog(){
-  const container = $('#booksContainer');
-  container.innerHTML = '';
-  BOOKS.forEach(book => {
-    const bookEl = document.createElement('div');
-    bookEl.className = 'book';
-    bookEl.dataset.book = book.id;
-    const cover = makeCover(book.code, true);
-    bookEl.innerHTML = `
-      <div class="book-head">
-        <div class="book-cover"><img src="${cover}" alt=""></div>
-        <div class="book-info">
-          <div class="book-code">${book.code}</div>
-          <div class="book-title">${book.title}</div>
-          <div class="book-sub">${book.subtitle}</div>
-        </div>
-        <div class="book-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
-      </div>
-      <div class="book-body"></div>
-    `;
-    const body = bookEl.querySelector('.book-body');
-    book.chapters.forEach(ch => body.appendChild(renderChapter(ch)));
-    bookEl.querySelector('.book-head').addEventListener('click', () => bookEl.classList.toggle('open'));
-    container.appendChild(bookEl);
-  });
-  $('#catalogCount').textContent = `${ALL.length} audios`;
-}
-
-function renderChapter(ch){
-  const el = document.createElement('div');
-  el.className = 'chapter';
-  el.dataset.code = ch.code;
-  const img = makeCover(ch.code);
-  el.innerHTML = `
-    <div class="chapter-thumb" data-play="${ch.code}">
-      <img src="${img}" alt="${ch.title}">
-      <div class="overlay"><div class="play-glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>
-    </div>
-    <div class="chapter-body">
-      <div class="chapter-meta">
-        <span class="chapter-code">${ch.code}</span>
-        <span class="chapter-duration">${ch.duration}</span>
-      </div>
-      <div class="chapter-title">${ch.title}</div>
-      <div class="chapter-resumen">${ch.resumen}</div>
-      <div class="chapter-resena">${ch.resena}</div>
-      <div class="chapter-actions">
-        <div class="chapter-hashtags">${ch.hashtags.map(t => `<span class="tag" data-tag="${t}">#${t}</span>`).join('')}</div>
-        <button class="btn btn-ghost" data-resena="${ch.code}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Reseña
-        </button>
-        <button class="btn btn-primary" data-play="${ch.code}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Escuchar
-        </button>
-        <button class="btn btn-ghost" data-study="${ch.code}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Estudiar
-        </button>
-      </div>
-    </div>
-  `;
-  el.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); playSingle(ch.code); }));
-  el.querySelector(`[data-resena="${ch.code}"]`).addEventListener('click', () => el.querySelector('.chapter-resena').classList.toggle('open'));
-  el.querySelectorAll('.tag').forEach(tag => tag.addEventListener('click', () => {
-    $('#searchInput').value = tag.dataset.tag;
-    performSearch(tag.dataset.tag);
-    window.scrollTo({top:0,behavior:'smooth'});
-  }));
-  el.querySelector(`[data-study="${ch.code}"]`).addEventListener('click', e => {
-    e.stopPropagation();
-    openStudy(ch.code);
-  });
-  return el;
-}
-
-// ============================================================
-// SEARCH
-// ============================================================
-function performSearch(query){
-  state.query = query.trim();
-  const q = normalize(state.query);
-  if(!q){ $('#searchPanel').classList.remove('active'); $('#catalogSection').style.display=''; state.results=[]; return; }
-  $('#catalogSection').style.display='none';
-  $('#searchPanel').classList.add('active');
-  const tokens = q.split(/\s+/).filter(t => t.length >= 2);
-  if(!tokens.length){ $('#searchResults').innerHTML=''; return; }
-
-  const scored = ALL.map(ch => {
-    let score = 0; const matched = new Set();
-    const tagsNorm = ch.hashtags.map(t => normalize(t));
-    const titleNorm = normalize(ch.title);
-    const textNorm = normalize(ch.resumen + ' ' + ch.resena);
-    tokens.forEach(tok => {
-      if(tagsNorm.some(t => t.includes(tok) || tok.includes(t))){ score += 5; matched.add(tok); }
-      if(titleNorm.includes(tok)){ score += 3; matched.add(tok); }
-      if(textNorm.includes(tok)){ score += 1; matched.add(tok); }
+const Sync = {
+  key: 'sant-mat-marks-v2',
+  legacyKey: 'sant-mat-marks-v1',
+  user: {},
+  init() {
+    const stored = Store.read(this.key, null);
+    if (stored && typeof stored === 'object') this.user = stored;
+    const legacy = Store.read(this.legacyKey, null);
+    if (legacy && typeof legacy === 'object') {
+      Object.keys(legacy).forEach(code => {
+        const arr = legacy[code];
+        if (!Array.isArray(arr) || !arr.length) return;
+        if (!this.user[code]) this.user[code] = {};
+        arr.forEach((t, i) => { if (typeof t === 'number') this.user[code][i] = t; });
+      });
+      Store.remove(this.legacyKey);
+      Store.write(this.key, this.user);
+    }
+  },
+  marksFor(cap, n) {
+    const marks = new Array(n).fill(null);
+    let mismatch = false;
+    const data = Array.isArray(cap.marcas) ? cap.marcas : [];
+    if (data.length) {
+      if (data.length === n) {
+        for (let i = 0; i < n; i++) marks[i] = data[i] / 10;
+      } else {
+        mismatch = true;
+      }
+    }
+    const u = this.user[cap.codigo] || {};
+    Object.keys(u).forEach(k => {
+      const i = Number(k);
+      if (i >= 0 && i < n && isFinite(u[k])) marks[i] = u[k];
     });
-    return { ch, score, matched:[...matched] };
-  }).filter(r => r.score > 0).sort((a,b) => b.score - a.score);
+    return { marks, mismatch, fromData: data.length === n && !mismatch };
+  },
+  setMark(code, idx, t) {
+    if (!this.user[code]) this.user[code] = {};
+    this.user[code][idx] = Math.round(t * 10) / 10;
+    Store.write(this.key, this.user);
+  },
+  popMark(code) {
+    const u = this.user[code];
+    if (!u) return false;
+    const keys = Object.keys(u).map(Number).sort((a, b) => a - b);
+    if (!keys.length) return false;
+    delete u[keys[keys.length - 1]];
+    Store.write(this.key, this.user);
+    return true;
+  },
+  count(code) { return Object.keys(this.user[code] || {}).length; }
+};
 
-  state.results = scored;
-  const n = scored.length;
-  $('#searchIntroTitle').textContent = tokens.length === 1 ? `Tema: «${tokens[0]}»` : `Correlación: ${tokens.map(t => `«${t}»`).join(' · ')}`;
-  $('#searchIntroSub').textContent = n === 0 ? 'Ningún capítulo coincide con esa combinación.' : `${n} capítulo${n===1?'':'s'} correlacionado${n===1?'':'s'} · ordenados por afinidad semántica`;
-  const resEl = $('#searchResults');
-
-  if(n === 0){
-    resEl.innerHTML = `<div class="search-empty"><div class="search-empty-icon">∅</div><div>Prueba con otras palabras: <b>amor</b>, <b>muerte</b>, <b>maestro</b>, <b>karma</b>, <b>shabd</b>, <b>devoción</b>…</div></div>`;
-    return;
-  }
-
-  resEl.innerHTML = scored.map((r, i) => {
-    const c = r.ch;
-    return `<div class="search-result" data-code="${c.code}"><div class="search-result-rank">${i+1}</div><div class="search-result-body"><div class="search-result-code">${c.code} · ${c.bookCode}</div><div class="search-result-title">${c.title}</div><div class="search-result-resumen">${c.resumen}</div><div class="search-result-matches">${r.matched.map(m => `<span class="match-pill">${m}</span>`).join('')}</div></div><button class="search-result-play" data-play="${c.code}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`;
-  }).join('');
-
-  resEl.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => playFromSearchResults(b.dataset.play)));
-}
-
-// ============================================================
-// PLAYER
-// ============================================================
-const audio = new Audio();
-audio.preload = 'metadata';
-
-function getChapter(code){ return ALL.find(c => c.code === code); }
-
-function playSingle(code){
-  const ch = getChapter(code); if(!ch) return;
-  state.queue = [ch]; state.queueIndex = 0;
-  loadCurrent(); openPlayer();
-}
-
-function playFromSearchResults(code){
-  if(state.results.length === 0){ playSingle(code); return; }
-  const q = state.results.map(r => r.ch);
-  const idx = q.findIndex(c => c.code === code);
-  state.queue = q; state.queueIndex = idx >= 0 ? idx : 0;
-  loadCurrent(); openPlayer();
-}
-
-function playAllSearchQueue(){
-  if(state.results.length === 0) return;
-  state.queue = state.results.map(r => r.ch); state.queueIndex = 0;
-  loadCurrent(); openPlayer();
-}
-
-function loadCurrent(){
-  const ch = state.queue[state.queueIndex]; if(!ch) return;
-  state.current = ch;
-  $('#playerCode').innerHTML = `${ch.code} <span class="demo-badge" id="demoBadge" style="display:none">modo demo</span>`;
-  $('#playerTitle').textContent = ch.title;
-  $('#playerBook').textContent = ch.bookTitle || '';
-  $('#playerThumb').innerHTML = `<img src="${makeCover(ch.code)}" alt="">`;
-  $('#playerProgressFill').style.width = '0%';
-
-  stopDemo();
-  state.isDemo = false;
-  audio.src = ch.audio;
-  audio.load();
-  audio.play().then(() => {
-    state.isPlaying = true;
-    updatePlayIcon();
-    markPlaying(ch.code);
-  }).catch(() => {
-    // Audio no disponible → modo demo
-    startDemo(ch);
-  });
-
-  renderQueue();
-  updatePlayingMarkers();
-  // Si el panel de estudio está abierto, actualizarlo
-  if($('#studyPanel').classList.contains('active')) loadStudyText();
-}
-
-function startDemo(ch){
-  state.isDemo = true;
-  state.isPlaying = true;
-  state.demoDuration = parseDuration(ch.duration) || 60;
-  state.demoTime = 0;
-  const badge = $('#demoBadge');
-  if(badge) badge.style.display = 'inline-block';
-  updatePlayIcon();
-  markPlaying(ch.code);
-  updatePlayingMarkers();
-  clearInterval(state.demoTimer);
-  state.demoTimer = setInterval(() => {
-    if(!state.isPlaying) return;
-    state.demoTime += 0.1;
-    const pct = Math.min(100, (state.demoTime / state.demoDuration) * 100);
-    $('#playerProgressFill').style.width = pct + '%';
-    if(state.demoTime >= state.demoDuration){ stopDemo(); nextTrack(); }
-  }, 100);
-}
-
-function stopDemo(){
-  state.isDemo = false;
-  clearInterval(state.demoTimer);
-  state.demoTimer = null;
-  state.demoTime = 0;
-}
-
-function updatePlayIcon(){
-  const icon = $('#playIcon');
-  icon.innerHTML = state.isPlaying ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
-}
-
-function markPlaying(code){
-  $$('.chapter.playing').forEach(el => el.classList.remove('playing'));
-  const el = document.querySelector(`.chapter[data-code="${code}"]`);
-  if(el) el.classList.add('playing');
-}
-
-function updatePlayingMarkers(){
-  const currentCode = state.current?.code;
-  $$('.queue-item').forEach(el => el.classList.toggle('current', el.dataset.code === currentCode));
-}
-
-function togglePlay(){
-  if(!state.current) return;
-  if(state.isDemo){
-    state.isPlaying = !state.isPlaying;
-    updatePlayIcon();
-    return;
-  }
-  if(audio.paused){
-    audio.play().then(() => { state.isPlaying = true; updatePlayIcon(); }).catch(()=>{});
-  } else {
-    audio.pause();
-    state.isPlaying = false;
-    updatePlayIcon();
-  }
-}
-
-function nextTrack(){
-  if(state.queueIndex < state.queue.length - 1){
-    state.queueIndex++;
-    loadCurrent();
-  } else {
-    state.isPlaying = false;
-    updatePlayIcon();
-    stopDemo();
-  }
-}
-
-function prevTrack(){
-  if(state.queueIndex > 0){
-    state.queueIndex--;
-    loadCurrent();
-  }
-}
-
-function renderQueue(){
-  $('#qCount').textContent = state.queue.length;
-  $('#queueInfo').textContent = `${state.queueIndex + 1} / ${state.queue.length}`;
-  const list = $('#queueList');
-  list.innerHTML = state.queue.map((ch, i) => `
-    <div class="queue-item" data-idx="${i}" data-code="${ch.code}">
-      <div class="queue-item-num">${i+1}</div>
-      <div class="queue-item-title">${ch.title}</div>
-      <div class="queue-item-code">${ch.code}</div>
-    </div>
-  `).join('');
-  list.querySelectorAll('.queue-item').forEach(el => el.addEventListener('click', () => {
-    state.queueIndex = Number(el.dataset.idx);
-    loadCurrent();
-  }));
-  updatePlayingMarkers();
-}
-
-function openPlayer(){ $('#player').classList.add('active'); }
-
-audio.addEventListener('timeupdate', () => {
-  if(state.isDemo) return;
-  if(audio.duration){
-    const pct = (audio.currentTime / audio.duration) * 100;
-    $('#playerProgressFill').style.width = pct + '%';
-  }
-});
-audio.addEventListener('ended', () => { if(state.isDemo) return; nextTrack(); });
-audio.addEventListener('error', () => {
-  if(state.isDemo) return;
-  if(state.current && !state.isDemo) startDemo(state.current);
-});
-
-// ============================================================
-// STUDY PANEL
-// ============================================================
-let studyTimings = [];
-let studyActiveIdx = -1;
-let studyLastCode = null;
-let userScrolled = false;
-let isAutoScrolling = false;
-let scrollCooldown = null;
-let captures = [];
-let clickInProgress = false;
-
-const panel = $('#studyPanel');
-const textEl = $('#studyText');
-const selHint = document.createElement('button');
-selHint.className = 'study-sel-hint';
-selHint.textContent = '⭐ Capturar';
-document.body.appendChild(selHint);
-
-try {
-  const stored = localStorage.getItem(CAPTURE_STORAGE_KEY);
-  if(stored) captures = JSON.parse(stored);
-} catch(e) {}
-
-function saveCaptures(){
-  try { localStorage.setItem(CAPTURE_STORAGE_KEY, JSON.stringify(captures)); } catch(e) {}
-}
-
-function openStudy(code){
-  if(!state.current || state.current.code !== code){
-    playSingle(code);
-  }
-  panel.classList.add('active');
-  document.body.classList.add('study-open');
-  loadStudyText();
-  renderCaptures();
-  updateStudyUI();
-}
-
-function closeStudy(){
-  panel.classList.remove('active');
-  document.body.classList.remove('study-open');
-  hideSelHint();
-}
-
-function computeTimings(paragraphs, durationSec){
-  const code = state.current?.code;
-  const marks = (typeof SYNC_MARKS !== 'undefined' && code) ? SYNC_MARKS[code] : null;
+function buildTimings(marks, paragraphs, duration) {
   const n = paragraphs.length;
-  const totalWords = paragraphs.reduce((s, p) => s + p.split(/\s+/).length, 0) || 1;
-
-  // Base proporcional (respaldo)
-  const base = [];
-  let cum = 0;
+  if (!n) return [];
+  const wc = paragraphs.map(p => (p.match(/\S+/g) || []).length);
+  const cum = [0];
+  for (let i = 0; i < n; i++) cum[i + 1] = cum[i] + wc[i];
+  const total = cum[n] || 1;
+  const prop = i => (cum[i] / total) * duration;
+  const anchors = [];
   for (let i = 0; i < n; i++) {
-    const wc = paragraphs[i].split(/\s+/).length;
-    const s = (cum / totalWords) * durationSec;
-    cum += wc;
-    const e = (cum / totalWords) * durationSec;
-    base.push({ start: s, end: e });
+    if (marks[i] != null && isFinite(marks[i])) anchors.push({ i, t: Math.min(Math.max(0, marks[i]), duration) });
   }
-
-  if (!marks || marks.length === 0) return base;
-
-  const known = [];
-  for (let i = 0; i < n; i++) {
-    if (marks[i] != null) known.push({ i, t: Number(marks[i]) });
-  }
-  if (known.length === 0) return base;
-
+  if (!anchors.length || anchors[0].i !== 0) anchors.unshift({ i: 0, t: 0 });
+  else anchors[0].t = 0;
+  for (let k = 1; k < anchors.length; k++) if (anchors[k].t < anchors[k - 1].t) anchors[k].t = anchors[k - 1].t;
   const timings = new Array(n);
-
-  for (let k = 0; k < known.length; k++) {
-    const cur = known[k];
-    const next = known[k + 1];
-
-    if (k === 0 && cur.i > 0) {
-      const span = cur.t;
-      const wordsBefore = paragraphs.slice(0, cur.i).reduce((s, p) => s + p.split(/\s+/).length, 0) || 1;
-      let c = 0;
-      for (let i = 0; i < cur.i; i++) {
-        const wc = paragraphs[i].split(/\s+/).length;
-        timings[i] = { start: (c / wordsBefore) * span, end: ((c + wc) / wordsBefore) * span };
-        c += wc;
-      }
+  for (let k = 0; k < anchors.length; k++) {
+    const a = anchors[k], b = anchors[k + 1];
+    const tEnd = b ? b.t : duration;
+    const iEnd = b ? b.i : n;
+    const wSpan = (cum[iEnd] - cum[a.i]) || 1;
+    for (let i = a.i; i < iEnd; i++) {
+      const start = a.t + ((cum[i] - cum[a.i]) / wSpan) * (tEnd - a.t);
+      const end = a.t + ((cum[i + 1] - cum[a.i]) / wSpan) * (tEnd - a.t);
+      timings[i] = { start, end };
     }
-
-    timings[cur.i] = { start: cur.t, end: next ? next.t : durationSec };
-
-    if (next) {
-      const gapWords = paragraphs.slice(cur.i + 1, next.i).reduce((s, p) => s + p.split(/\s+/).length, 0);
-      if (gapWords > 0) {
-        let c = 0;
-        const span = next.t - cur.t;
-        for (let i = cur.i + 1; i < next.i; i++) {
-          const wc = paragraphs[i].split(/\s+/).length;
-          timings[i] = { start: cur.t + (c / gapWords) * span, end: cur.t + ((c + wc) / gapWords) * span };
-          c += wc;
-        }
-      }
-      timings[cur.i].end = next.t;
-    } else {
-      const restWords = paragraphs.slice(cur.i + 1).reduce((s, p) => s + p.split(/\s+/).length, 0);
-      if (restWords > 0) {
-        let c = 0;
-        const span = Math.max(1, durationSec - cur.t);
-        for (let i = cur.i + 1; i < n; i++) {
-          const wc = paragraphs[i].split(/\s+/).length;
-          timings[i] = { start: cur.t + (c / restWords) * span, end: cur.t + ((c + wc) / restWords) * span };
-          c += wc;
-        }
-      }
-    }
+    if (!b) break;
   }
-
-  for (let i = 0; i < n; i++) {
-    if (!timings[i]) timings[i] = base[i];
-  }
-  if (n > 0) timings[n - 1].end = durationSec;
+  for (let i = 0; i < n; i++) if (!timings[i]) timings[i] = { start: prop(i), end: prop(i + 1) };
+  timings[n - 1].end = duration;
   return timings;
 }
 
-function findActiveParagraph(time){
-  if (studyTimings.length === 0) return -1;
-  if (time < studyTimings[0].start) return -1;
-  for (let i = 0; i < studyTimings.length; i++) {
-    if(time >= studyTimings[i].start && time < studyTimings[i].end) return i;
-  }
-  return studyTimings.length - 1;
-}
+// ============================================================
+// PANEL DE ESTUDIO
+// ============================================================
+const Study = {
+  timings: [],
+  paragraphs: [],
+  activeIdx: -1,
+  lastCode: null,
+  userScrolled: false,
+  autoScrolling: false,
+  scrollCooldown: null,
+  token: 0,
 
-function getStudyCurrentTime(){
-  return state.isDemo ? state.demoTime : audio.currentTime;
-}
-function getStudyDuration(){
-  if(!state.current) return 0;
-  return parseDuration(state.current.duration) || 60;
-}
+  isOpen() { return $('#studyPanel').classList.contains('active'); },
 
-function loadStudyText(){
-  const cur = state.current;
-  if(!cur) return;
-  studyLastCode = cur.code;
-  studyActiveIdx = -1;
-  userScrolled = false;
+  async open(code) {
+    const cap = BY_CODE.get(code);
+    if (!cap) return;
+    if (!state.current || state.current.codigo !== code) Player.playSingle(code);
+    $('#studyPanel').classList.add('active');
+    document.body.classList.add('study-open');
+    await this.reload();
+    Captures.renderCurrent();
+    Captures.updateBadges();
+  },
 
-  $('#studyCode').textContent = cur.code;
-  $('#studyTitle').textContent = cur.title;
-  $('#studyBook').textContent = cur.bookTitle || '';
-  $('#studyTotTime').textContent = fmtTime(getStudyDuration());
+  close() {
+    $('#studyPanel').classList.remove('active');
+    document.body.classList.remove('study-open');
+    Capture.clearSelection();
+  },
 
-  // Buscar texto (con fallback a/b)
-  let paragraphs = TEXTS[cur.code];
-  if(!paragraphs || paragraphs.length === 0){
-    // Intentar base code si es b
-    if(cur.code.endsWith('b')){
-      const baseCode = cur.code.slice(0, -1) + 'a';
-      paragraphs = TEXTS[baseCode];
+  async reload() {
+    const cap = state.current;
+    if (!cap) return;
+    const myToken = ++this.token;
+    this.lastCode = cap.codigo;
+    this.activeIdx = -1;
+    this.userScrolled = false;
+    $('#studyCode').textContent = cap.codigo;
+    $('#studyTitle').textContent = cap.titulo;
+    $('#studyBook').textContent = `${MANIFEST.obra.autor} · ${cap.libro.titulo}`;
+    $('#studyTotTime').textContent = fmtTime(Media.dur || cap.duracion);
+    const textEl = $('#studyText');
+    textEl.innerHTML = '<div class="study-empty"><div>Leyendo el texto de este capítulo…</div></div>';
+    let paragraphs;
+    try {
+      paragraphs = await Texts.paragraphs(cap);
+    } catch (e) {
+      if (myToken !== this.token) return;
+      this.timings = [];
+      this.paragraphs = [];
+      $('#studySource').textContent = 'sin texto';
+      const msg = e instanceof TextError ? e.message : `Error inesperado al leer el texto: ${e && e.message ? e.message : e}`;
+      textEl.innerHTML = `<div class="study-empty">
+        <div class="study-empty-icon">⚠</div>
+        <div><b>El texto de este capítulo no se pudo cargar.</b></div>
+        <div style="margin-top:10px">${esc(msg)}</div>
+        <button class="study-loadbtn" id="studyRetry">Reintentar</button>
+        <button class="study-loadbtn" id="studyLoadBtn" style="background:var(--surface-3);color:var(--text);margin-left:8px">Cargar el .txt a mano</button>
+        <div style="margin-top:18px;font-size:12px;color:var(--text-3)">Archivo esperado: <b>${esc(cap.fuente)}</b></div>
+      </div>`;
+      $('#studyRetry').addEventListener('click', () => { Texts.forget(); this.reload(); });
+      $('#studyLoadBtn').addEventListener('click', () => $('#txtLoader').click());
+      return;
     }
-  }
-
-  textEl.innerHTML = '';
-
-  if(!paragraphs || paragraphs.length === 0){
-    textEl.innerHTML = `
-      <div class="study-empty">
-        <div class="study-empty-icon">📖</div>
-        <div>El texto de este capítulo aún no está cargado.</div>
-        <div style="margin-top:12px;color:var(--text-2)">Carga tus archivos <b>.txt</b> de los 4 libros para activar el estudio completo.</div>
-        <button class="study-loadbtn" id="studyLoadBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Cargar textos (.txt)
-        </button>
-        <div style="margin-top:20px;font-size:12px;color:var(--text-3)">
-          Nombres esperados: <b>libro1.txt</b>, <b>libro2.txt</b>, <b>libro3.txt</b>, <b>libro4.txt</b>
-        </div>
-      </div>
-    `;
-    $('#studyLoadBtn')?.addEventListener('click', () => $('#txtLoader').click());
-    studyTimings = [];
-    return;
-  }
-
-  studyTimings = computeTimings(paragraphs, getStudyDuration());
-  paragraphs.forEach((p, i) => {
-    const el = document.createElement('div');
-    el.className = 'study-para';
-    el.dataset.idx = i;
-    el.textContent = p;
-    el.addEventListener('click', () => {
-      const sel = window.getSelection();
-      if(sel && sel.toString().trim().length > 0) return;
-      const t = studyTimings[i].start;
-      if(state.isDemo) state.demoTime = t;
-      else audio.currentTime = t;
-      updateStudyUI();
+    if (myToken !== this.token) return;
+    this.paragraphs = paragraphs;
+    const sync = Sync.marksFor(cap, paragraphs.length);
+    this.timings = buildTimings(sync.marks, paragraphs, Media.dur || cap.duracion);
+    const origen = sync.fromData ? 'marcas de silencios' : (sync.mismatch ? 'estimación por palabras (las marcas guardadas no coinciden con este texto)' : 'estimación por palabras');
+    $('#studySource').textContent = `${cap.fuente} · ${paragraphs.length} párrafos · ${origen}${Sync.count(cap.codigo) ? ' + ' + Sync.count(cap.codigo) + ' manuales' : ''}`;
+    if (sync.mismatch) {
+      Notices.show({
+        title: 'Las marcas guardadas no coinciden con el texto',
+        text: `Este capítulo tiene ${paragraphs.length} párrafos y las marcas de sincronía son ${cap.marcas.length}. Se usa la estimación por palabras hasta que se regeneren las marcas.`,
+        kind: 'info'
+      });
+    }
+    textEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    paragraphs.forEach((p, i) => {
+      const el = document.createElement('div');
+      el.className = 'study-para';
+      el.dataset.idx = i;
+      el.textContent = p;
+      el.addEventListener('click', () => {
+        const sel = window.getSelection();
+        if (sel && sel.toString().trim().length > 0) return;
+        this.seekToParagraph(i);
+      });
+      frag.appendChild(el);
     });
-    textEl.appendChild(el);
-  });
+    textEl.appendChild(frag);
+    textEl.scrollTop = 0;
+    this.update();
+    updateMarkCount();
+  },
 
-  textEl.scrollTop = 0;
-}
+  seekToParagraph(i) {
+    const t = this.timings[i];
+    if (!t) return;
+    Media.seek(t.start);
+    if (!state.isPlaying) Player.toggle();
+    this.update();
+  },
 
-function updateStudyUI(){
-  const cur = state.current;
-  if(!cur) return;
-  if(studyLastCode !== cur.code) loadStudyText();
+  findActive(time) {
+    const t = this.timings;
+    if (!t.length) return -1;
+    if (time < t[0].start) return -1;
+    let lo = 0, hi = t.length - 1, ans = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (t[mid].start <= time) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return ans;
+  },
 
-  const t = getStudyCurrentTime();
-  const total = getStudyDuration();
-  const pct = Math.min(100, (t / total) * 100);
-  $('#studyCurTime').textContent = fmtTime(t);
-  $('#studyTotTime').textContent = fmtTime(total);
-  $('#studyProgressFill').style.width = pct + '%';
-
-  const icon = $('#studyPlayIcon');
-  const playing = state.isDemo ? state.isPlaying : (!audio.paused && !audio.ended);
-  icon.innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
-
-  if(studyTimings.length > 0){
-    const idx = findActiveParagraph(t);
-    if(idx !== studyActiveIdx){
-      studyActiveIdx = idx;
-      const paras = textEl.querySelectorAll('.study-para');
-      paras.forEach((el, i) => el.classList.toggle('active', i === idx));
-      if(!userScrolled && paras[idx]){
-        isAutoScrolling = true;
-        paras[idx].scrollIntoView({ behavior:'smooth', block:'center' });
-        setTimeout(() => { isAutoScrolling = false; }, 500);
+  update() {
+    if (!this.isOpen() || !state.current) return;
+    if (this.lastCode !== state.current.codigo) { this.reload(); return; }
+    const t = Media.t;
+    const total = Media.dur || state.current.duracion;
+    const pct = Math.min(100, total ? (t / total) * 100 : 0);
+    $('#studyCurTime').textContent = fmtTime(t);
+    $('#studyTotTime').textContent = fmtTime(total);
+    $('#studyProgressFill').style.width = pct + '%';
+    const playing = state.isDemo ? state.isPlaying : (!audio.paused && !audio.ended);
+    const icon = $('#studyPlayIcon');
+    if (icon) icon.innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+    if (this.timings.length) {
+      const idx = this.findActive(t);
+      if (idx !== this.activeIdx) {
+        this.activeIdx = idx;
+        const paras = $('#studyText').querySelectorAll('.study-para');
+        paras.forEach((el, i) => el.classList.toggle('active', i === idx));
+        if (!this.userScrolled && paras[idx]) {
+          this.autoScrolling = true;
+          paras[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => { this.autoScrolling = false; }, 500);
+        }
       }
     }
   }
-}
+};
 
-setInterval(() => {
-  if(panel.classList.contains('active')) updateStudyUI();
-}, 200);
+setInterval(() => { if (Study.isOpen()) Study.update(); }, 200);
 
-textEl.addEventListener('scroll', () => {
-  if(isAutoScrolling) return;
-  userScrolled = true;
-  clearTimeout(scrollCooldown);
-  scrollCooldown = setTimeout(() => { userScrolled = false; }, 3000);
+$('#studyText').addEventListener('scroll', () => {
+  if (Study.autoScrolling) return;
+  Study.userScrolled = true;
+  clearTimeout(Study.scrollCooldown);
+  Study.scrollCooldown = setTimeout(() => { Study.userScrolled = false; }, 3000);
 }, { passive: true });
 
+function updateMarkCount() {
+  const cap = state.current;
+  const el = $('#markCount');
+  if (!el) return;
+  const n = cap ? Sync.count(cap.codigo) : 0;
+  el.textContent = n + (n === 1 ? ' marca manual' : ' marcas manuales');
+}
+
 // ============================================================
-// CAPTURES
+// CAPTURAS — datos, vistas y exportación
 // ============================================================
-function flash(msg){
-  const el = document.createElement('div');
-  el.className = 'study-flash';
-  el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2000);
-}
-
-function escapeHtml(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function addCapture(text){
-  const cur = state.current; if(!cur) return;
-  const t = getStudyCurrentTime();
-  captures.unshift({
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    code: cur.code,
-    title: cur.title,
-    text: text.trim(),
-    time: Math.floor(t),
-    createdAt: new Date().toISOString()
-  });
-  saveCaptures();
-  renderCaptures();
-  flash('Capturado · ' + cur.code);
-}
-
-function renderCaptures(){
-  const list = $('#studyCapturesList');
-  $('#studyCapturesCount').textContent = captures.length;
-  if(captures.length === 0){
-    list.innerHTML = '<div class="study-captures-empty">⭐<br>Selecciona un pasaje del texto<br>y pulsa "Capturar" para guardarlo aquí.</div>';
-    return;
-  }
-  list.innerHTML = captures.map(c => `
-    <div class="study-capture" data-id="${c.id}">
-      <div class="study-capture-text">${escapeHtml(c.text)}</div>
-      <div class="study-capture-footer">
-        <span class="study-capture-time" data-code="${c.code}" data-time="${c.time}">${c.code} · ${fmtTime(c.time)}</span>
-        <button class="study-capture-remove" data-id="${c.id}" title="Eliminar">×</button>
-      </div>
-    </div>
-  `).join('');
-  list.querySelectorAll('.study-capture-time').forEach(el => {
-    el.addEventListener('click', () => jumpToCapture(el.dataset.code, parseInt(el.dataset.time)));
-  });
-  list.querySelectorAll('.study-capture-remove').forEach(el => {
-    el.addEventListener('click', e => {
-      e.stopPropagation();
-      captures = captures.filter(c => c.id !== el.dataset.id);
-      saveCaptures();
-      renderCaptures();
-    });
-  });
-}
-
-function jumpToCapture(code, time){
-  const cur = state.current;
-  if(!cur || cur.code !== code){
-    playSingle(code);
-    setTimeout(() => {
-      if(state.isDemo) state.demoTime = time;
-      else audio.currentTime = time;
-      updateStudyUI();
-    }, 400);
-  } else {
-    if(state.isDemo) state.demoTime = time;
-    else audio.currentTime = time;
-    updateStudyUI();
-  }
-}
-
-function hideSelHint(){ selHint.classList.remove('show'); }
-
-selHint.addEventListener('mousedown', e => { e.preventDefault(); clickInProgress = true; });
-selHint.addEventListener('click', () => {
-  clickInProgress = false;
-  const sel = window.getSelection();
-  const text = sel.toString().trim();
-  if(text) addCapture(text);
-  sel.removeAllRanges();
-  hideSelHint();
-});
-
-document.addEventListener('selectionchange', () => {
-  if(!panel.classList.contains('active')) return;
-  if(clickInProgress) return;
-  const sel = window.getSelection();
-  const text = sel.toString().trim();
-  if(text.length >= 5 && sel.rangeCount > 0){
-    try {
-      const range = sel.getRangeAt(0);
-      if(textEl.contains(range.commonAncestorContainer)){
-        const rect = range.getBoundingClientRect();
-        selHint.style.left = (rect.left + rect.width / 2) + 'px';
-        selHint.style.top = (rect.top - 44) + 'px';
-        selHint.classList.add('show');
-        return;
+const Captures = {
+  key: 'sant-mat-captures-v2',
+  legacyKey: 'sant-mat-captures-v1',
+  list: [],
+  init() {
+    const stored = Store.read(this.key, null);
+    if (Array.isArray(stored)) this.list = stored;
+    else {
+      const legacy = Store.read(this.legacyKey, null);
+      if (Array.isArray(legacy)) {
+        this.list = legacy.map(c => ({ ...c, book: c.book || '', idx: c.idx != null ? c.idx : null }));
+        Store.write(this.key, this.list);
+        Store.remove(this.legacyKey);
       }
-    } catch(e) {}
+    }
+  },
+  save() { Store.write(this.key, this.list); this.updateBadges(); },
+  add({ text, cap, time, idx }) {
+    if (!cap || !text) return null;
+    const item = {
+      id: uid(),
+      code: cap.codigo,
+      title: cap.titulo,
+      book: cap.libro.titulo,
+      text: text.trim(),
+      time: Math.max(0, Math.round(time || 0)),
+      idx: idx == null ? null : idx,
+      createdAt: new Date().toISOString()
+    };
+    this.list.unshift(item);
+    this.save();
+    this.renderCurrent();
+    this.renderModal();
+    flash('Capturado · ' + cap.codigo + ' · ' + fmtTime(item.time));
+    return item;
+  },
+  remove(id) {
+    this.list = this.list.filter(c => c.id !== id);
+    this.save();
+    this.renderCurrent();
+    this.renderModal();
+  },
+  clearAll() {
+    if (!this.list.length) return;
+    if (!confirm(`¿Borrar las ${this.list.length} capturas? Exportalas antes si las querés conservar.`)) return;
+    this.list = [];
+    this.save();
+    this.renderCurrent();
+    this.renderModal();
+  },
+  updateBadges() {
+    const n = this.list.length;
+    const b1 = $('#capBarCount'); if (b1) b1.textContent = n;
+    const b2 = $('#studyCapturesCount'); if (b2) b2.textContent = n;
+    const b3 = $('#capModalCount'); if (b3) b3.textContent = n;
+  },
+  renderCurrent() {
+    const box = $('#studyCapturesList');
+    if (!box) return;
+    const code = state.current ? state.current.codigo : null;
+    const items = this.list.filter(c => c.code === code);
+    this.updateBadges();
+    if (!items.length) {
+      box.innerHTML = `<div class="study-captures-empty">Sin capturas en este capítulo.<br>Seleccioná un pasaje y usá la barra de abajo.</div>`;
+      return;
+    }
+    box.innerHTML = items.map(c => `
+      <div class="study-capture" data-id="${c.id}">
+        <div class="study-capture-text">${esc(c.text)}</div>
+        <div class="study-capture-footer">
+          <span class="study-capture-time" data-id="${c.id}">${esc(c.code)} · ${fmtTime(c.time)}</span>
+          <button class="study-capture-remove" data-id="${c.id}" title="Eliminar">×</button>
+        </div>
+      </div>`).join('');
+    box.querySelectorAll('.study-capture-time').forEach(el => el.addEventListener('click', () => this.jump(el.dataset.id)));
+    box.querySelectorAll('.study-capture-remove').forEach(el => el.addEventListener('click', e => {
+      e.stopPropagation();
+      this.remove(el.dataset.id);
+    }));
+  },
+  renderModal() {
+    const box = $('#capModalList');
+    if (!box) return;
+    const q = norm($('#capFilterText').value.trim());
+    const book = $('#capFilterBook').value;
+    let items = this.list.slice();
+    if (book) items = items.filter(c => c.book === book);
+    if (q) items = items.filter(c => norm(c.text + ' ' + c.code + ' ' + c.title + ' ' + c.book).includes(q));
+    this.updateBadges();
+    if (!this.list.length) {
+      box.innerHTML = `<div class="cap-empty">Todavía no hay capturas.<br>Seleccioná un pasaje en el modo estudio y pulsá «Capturar».</div>`;
+      return;
+    }
+    if (!items.length) {
+      box.innerHTML = `<div class="cap-empty">Ninguna captura coincide con el filtro.</div>`;
+      return;
+    }
+    box.innerHTML = items.map(c => `
+      <div class="cap-item" data-id="${c.id}">
+        <div class="cap-item-text">${esc(c.text)}</div>
+        <div class="cap-item-foot">
+          <span class="cap-item-jump" data-id="${c.id}">${esc(c.code)} · ${fmtTime(c.time)}</span>
+          <span>${esc(c.book)} · ${esc(c.title)}</span>
+          <button class="cap-item-del" data-id="${c.id}" title="Eliminar">×</button>
+        </div>
+      </div>`).join('');
+    box.querySelectorAll('.cap-item-jump').forEach(el => el.addEventListener('click', () => this.jump(el.dataset.id)));
+    box.querySelectorAll('.cap-item-del').forEach(el => el.addEventListener('click', () => this.remove(el.dataset.id)));
+  },
+  jump(id) {
+    const c = this.list.find(x => x.id === id);
+    if (!c) return;
+    this.closeModal();
+    const cap = BY_CODE.get(c.code);
+    if (!cap) return;
+    if (!state.current || state.current.codigo !== c.code) {
+      Player.playSingle(c.code);
+      Study.open(c.code).then(() => { Media.seek(c.time); Study.update(); });
+    } else {
+      Media.seek(c.time);
+      if (!state.isPlaying) Player.toggle();
+      Study.update();
+    }
+  },
+  openModal() {
+    $('#capModal').classList.add('open');
+    this.renderModal();
+  },
+  closeModal() { $('#capModal').classList.remove('open'); },
+  stamp() { return new Date().toISOString().slice(0, 10); },
+  download(name, text, mime) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  },
+  exportJSON() {
+    if (!this.list.length) { flash('No hay capturas para exportar', 'error'); return; }
+    const payload = {
+      version: 2,
+      obra: MANIFEST.obra,
+      exportado: new Date().toISOString(),
+      total: this.list.length,
+      capturas: this.list
+    };
+    this.download(`sant-mat-capturas-${this.stamp()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+    flash(`Exportadas ${this.list.length} capturas (JSON)`);
+  },
+  exportTXT() {
+    if (!this.list.length) { flash('No hay capturas para exportar', 'error'); return; }
+    const byChapter = new Map();
+    this.list.slice().sort((a, b) => a.code.localeCompare(b.code) || a.time - b.time).forEach(c => {
+      if (!byChapter.has(c.code)) byChapter.set(c.code, []);
+      byChapter.get(c.code).push(c);
+    });
+    const lines = [];
+    lines.push(`${MANIFEST.obra.titulo} — ${MANIFEST.obra.autor}`);
+    lines.push(`Capturas de lectura · ${this.list.length}`);
+    lines.push(`Exportado: ${new Date().toLocaleString('es')}`);
+    lines.push('');
+    byChapter.forEach((items, code) => {
+      const first = items[0];
+      lines.push('————————————————————————————');
+      lines.push(`${code} · ${first.title} · ${first.book}`);
+      lines.push('');
+      items.forEach(c => {
+        lines.push(`[${fmtTime(c.time)}]`);
+        lines.push(c.text);
+        lines.push('');
+      });
+    });
+    this.download(`sant-mat-capturas-${this.stamp()}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+    flash(`Exportadas ${this.list.length} capturas (texto plano)`);
+  },
+  importFile(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.capturas) ? parsed.capturas : null);
+        if (!incoming) throw new Error('El archivo no tiene una lista de capturas.');
+        const ids = new Set(this.list.map(c => c.id));
+        let added = 0;
+        incoming.forEach(c => {
+          if (!c || !c.text) return;
+          const id = c.id || uid();
+          if (ids.has(id)) return;
+          ids.add(id);
+          this.list.push({ ...c, id });
+          added++;
+        });
+        this.list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        this.save();
+        this.renderCurrent();
+        this.renderModal();
+        flash(added ? `Importadas ${added} capturas` : 'No había capturas nuevas');
+      } catch (e) {
+        Notices.show({ title: 'No se pudo importar el archivo', text: e.message || String(e), kind: 'error' });
+      }
+    };
+    reader.readAsText(file);
   }
-  hideSelHint();
-});
+};
 
 // ============================================================
-// EVENTS — CONTROLS
+// BARRA DE CAPTURA — selección con ratón y pulsación larga
 // ============================================================
-$('#btnPlay').addEventListener('click', togglePlay);
-$('#btnNext').addEventListener('click', nextTrack);
-$('#btnPrev').addEventListener('click', prevTrack);
+const Capture = {
+  sel: null,
+  selTimer: null,
+  lpTimer: null,
+  lpStart: null,
+  lpMoved: false,
+  init() {
+    const textEl = $('#studyText');
+    const refresh = () => this.refresh();
+    document.addEventListener('selectionchange', () => { clearTimeout(this.selTimer); this.selTimer = setTimeout(refresh, 120); });
+    textEl.addEventListener('mouseup', () => setTimeout(refresh, 10));
+    textEl.addEventListener('keyup', () => setTimeout(refresh, 10));
+    textEl.addEventListener('touchend', () => { clearTimeout(this.lpTimer); setTimeout(refresh, 80); }, { passive: true });
+    textEl.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      this.lpStart = { x: t.clientX, y: t.clientY };
+      this.lpMoved = false;
+      clearTimeout(this.lpTimer);
+      this.lpTimer = setTimeout(() => {
+        if (this.lpMoved) return;
+        const s = window.getSelection();
+        if (s && s.toString().trim().length >= 3) return;
+        this.selectParagraphAt(this.lpStart.x, this.lpStart.y);
+      }, 520);
+    }, { passive: true });
+    textEl.addEventListener('touchmove', e => {
+      if (!this.lpStart) return;
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - this.lpStart.x, t.clientY - this.lpStart.y) > 12) { this.lpMoved = true; clearTimeout(this.lpTimer); }
+    }, { passive: true });
+    ['pointerdown', 'touchstart'].forEach(ev => {
+      ['#capSave', '#capListen', '#capOpenAll'].forEach(sel => {
+        const el = $(sel);
+        if (el) el.addEventListener(ev, e => { if (ev === 'pointerdown') e.preventDefault(); }, { passive: false });
+      });
+    });
+    $('#capSave').addEventListener('click', () => this.save());
+    $('#capListen').addEventListener('click', () => this.listen());
+    $('#capOpenAll').addEventListener('click', () => Captures.openModal());
+  },
+  readSelection() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    const text = sel.toString().replace(/\s+/g, ' ').trim();
+    if (text.length < 3) return null;
+    const range = sel.getRangeAt(0);
+    const textEl = $('#studyText');
+    if (!textEl.contains(range.commonAncestorContainer)) return null;
+    let node = range.startContainer;
+    let el = node.nodeType === 1 ? node : node.parentElement;
+    const para = el && el.closest ? el.closest('.study-para') : null;
+    return { text, idx: para ? Number(para.dataset.idx) : 0 };
+  },
+  refresh() {
+    const found = this.readSelection();
+    this.sel = found;
+    const preview = $('#capPreview');
+    const save = $('#capSave');
+    const listen = $('#capListen');
+    if (found) {
+      preview.textContent = found.text;
+      preview.classList.add('has');
+      save.disabled = false;
+      listen.disabled = false;
+    } else {
+      preview.textContent = 'Seleccioná un pasaje del texto: se captura con su minuto y su capítulo.';
+      preview.classList.remove('has');
+      save.disabled = true;
+      listen.disabled = true;
+    }
+  },
+  clearSelection() {
+    this.sel = null;
+    this.refresh();
+  },
+  selectParagraphAt(x, y) {
+    let range = null;
+    if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
+    else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(x, y);
+      if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); range.collapse(true); }
+    }
+    if (!range) return;
+    let el = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    const para = el && el.closest ? el.closest('.study-para') : null;
+    if (!para) return;
+    const r = document.createRange();
+    r.selectNodeContents(para);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    this.refresh();
+  },
+  save() {
+    const sel = this.readSelection() || this.sel;
+    if (!sel || !state.current) { flash('Seleccioná un pasaje primero', 'error'); return; }
+    const t = Study.timings[sel.idx];
+    const time = t ? t.start : Media.t;
+    Captures.add({ text: sel.text, cap: state.current, time, idx: sel.idx });
+    const s = window.getSelection();
+    if (s) s.removeAllRanges();
+    this.refresh();
+  },
+  listen() {
+    const sel = this.readSelection() || this.sel;
+    if (!sel) { flash('Seleccioná un pasaje primero', 'error'); return; }
+    const t = Study.timings[sel.idx];
+    if (t) {
+      Media.seek(t.start);
+      if (!state.isPlaying) Player.toggle();
+      Study.update();
+      flash('Escuchando desde ' + fmtTime(t.start));
+    }
+  }
+};
+
+// ============================================================
+// EVENTOS
+// ============================================================
+$('#btnPlay').addEventListener('click', () => Player.toggle());
+$('#btnNext').addEventListener('click', () => Player.next());
+$('#btnPrev').addEventListener('click', () => Player.prev());
 $('#btnQueue').addEventListener('click', () => $('#playerQueue').classList.toggle('open'));
-$('#btnStudy').addEventListener('click', () => {
-  if(state.current) openStudy(state.current.code);
-});
+$('#btnStudy').addEventListener('click', () => { if (state.current) Study.open(state.current.codigo); });
 $('#playerProgress').addEventListener('click', e => {
   const rect = e.currentTarget.getBoundingClientRect();
   const pct = (e.clientX - rect.left) / rect.width;
-  if(state.isDemo){
-    state.demoTime = pct * state.demoDuration;
-  } else if(audio.duration){
-    audio.currentTime = pct * audio.duration;
-  }
+  Media.seek(pct * (Media.dur || 0));
 });
-
-$('#studyClose').addEventListener('click', closeStudy);
-$('#studyPlayBtn').addEventListener('click', () => {
-  togglePlay();
-  setTimeout(updateStudyUI, 60);
-});
+$('#studyClose').addEventListener('click', () => Study.close());
+$('#studyPlayBtn').addEventListener('click', () => { Player.toggle(); setTimeout(() => Study.update(), 60); });
 $('#studyProgress').addEventListener('click', e => {
   const rect = e.currentTarget.getBoundingClientRect();
   const pct = (e.clientX - rect.left) / rect.width;
-  const t = pct * getStudyDuration();
-  if(state.isDemo) state.demoTime = t;
-  else audio.currentTime = t;
-  updateStudyUI();
+  Media.seek(pct * (Media.dur || 0));
+  Study.update();
 });
 
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && panel.classList.contains('active')) closeStudy();
+  if (e.key === 'Escape') {
+    if ($('#capModal').classList.contains('open')) { Captures.closeModal(); return; }
+    if (Study.isOpen()) Study.close();
+    return;
+  }
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement ? document.activeElement.tagName : '');
+  if (typing) return;
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && Study.isOpen()) { e.preventDefault(); Capture.save(); }
 });
 
-// Captures export/import/clear
-$('#studyExportBtn').addEventListener('click', () => {
-  if(captures.length === 0){ flash('No hay capturas'); return; }
-  const blob = new Blob([JSON.stringify(captures, null, 2)], { type:'application/json' });
+// Marcas manuales
+$('#markBtn').addEventListener('click', () => {
+  const cap = state.current;
+  if (!cap) return;
+  if (!Study.timings.length) { flash('Abrí el texto del capítulo primero', 'error'); return; }
+  const idx = Study.activeIdx >= 0 ? Study.activeIdx : Study.findActive(Media.t);
+  Sync.setMark(cap.codigo, Math.max(0, idx), Media.t);
+  Study.reload();
+  flash(`Marca manual en el párrafo ${idx + 1} · ${fmtTime(Media.t)}`);
+});
+$('#undoMarkBtn').addEventListener('click', () => {
+  const cap = state.current;
+  if (!cap || !Sync.popMark(cap.codigo)) { flash('No hay marcas manuales que deshacer', 'error'); return; }
+  Study.reload();
+  flash('Última marca manual eliminada');
+});
+$('#exportMarksBtn').addEventListener('click', () => {
+  const payload = { version: 2, obra: MANIFEST.obra, exportado: new Date().toISOString(), marcas: Sync.user };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `sant-mat-capturas-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = 'sant-mat-marcas-' + Captures.stamp() + '.json';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
-  flash(`Exportadas ${captures.length}`);
-});
-$('#studyImportBtn').addEventListener('click', () => $('#importFile').click());
-$('#importFile').addEventListener('change', e => {
-  const file = e.target.files?.[0]; if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const imported = JSON.parse(ev.target.result);
-      if(!Array.isArray(imported)) throw new Error('Formato inválido');
-      const existingIds = new Set(captures.map(c => c.id));
-      let added = 0;
-      imported.forEach(c => { if(c.id && !existingIds.has(c.id)){ captures.push(c); added++; } });
-      saveCaptures();
-      renderCaptures();
-      flash(added > 0 ? `Importadas ${added}` : 'Nada nuevo');
-    } catch(err) { alert('Error al importar: ' + err.message); }
-    e.target.value = '';
-  };
-  reader.readAsText(file);
-});
-$('#studyClearBtn').addEventListener('click', () => {
-  if(captures.length === 0) return;
-  if(!confirm(`¿Borrar las ${captures.length} capturas?`)) return;
-  captures = []; saveCaptures(); renderCaptures();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  flash('Marcas exportadas');
 });
 
-// Text loader
+// Texto cargado a mano
 $('#txtLoader').addEventListener('change', async e => {
-  const files = [...e.target.files || []];
-  if(files.length === 0) return;
-  const result = await loadTxtFiles(files);
-  flash(`Cargados ${result.loaded} capítulos de ${result.total}`);
-  loadStudyText();
+  const files = [...(e.target.files || [])];
   e.target.value = '';
+  if (!files.length) return;
+  const fuentes = new Set();
+  MANIFEST.colecciones.forEach(col => col.libros.forEach(lib => {
+    fuentes.add(lib.fuente);
+    lib.capitulos.forEach(cap => { if (cap.texto) fuentes.add(cap.texto); });
+  }));
+  const normName = s => s.toLowerCase().replace(/^.*[\\/]/, '').replace(/[^a-z0-9.]/g, '');
+  let ok = 0, fail = [];
+  for (const file of files) {
+    const target = [...fuentes].find(f => normName(f) === normName(file.name))
+      || [...fuentes].find(f => normName(f).replace('.txt', '') === normName(file.name).replace('.txt', ''));
+    if (!target) { fail.push(file.name); continue; }
+    Texts.manual[target] = await file.text();
+    delete Texts.sources[target];
+    ok++;
+  }
+  Texts.forget();
+  if (ok) {
+    flash(`Cargados ${ok} archivo${ok === 1 ? '' : 's'} de texto`);
+    if (Study.isOpen()) Study.reload();
+  }
+  if (fail.length) {
+    Notices.show({
+      title: 'No reconocí algunos archivos',
+      text: `Estos nombres no coinciden con el manifiesto: ${fail.join(', ')}. Se esperan: ${[...fuentes].join(', ')}.`,
+      kind: 'error',
+      sticky: true
+    });
+  }
 });
 
-// Search
+// Capturas: vista global
+$('#openCapModal').addEventListener('click', () => Captures.openModal());
+$('#capModalClose').addEventListener('click', () => Captures.closeModal());
+$('#capModal').addEventListener('click', e => { if (e.target.id === 'capModal') Captures.closeModal(); });
+$('#capExportJson').addEventListener('click', () => Captures.exportJSON());
+$('#capExportTxt').addEventListener('click', () => Captures.exportTXT());
+$('#capImport').addEventListener('click', () => $('#importFile').click());
+$('#capClear').addEventListener('click', () => Captures.clearAll());
+$('#capFilterText').addEventListener('input', () => Captures.renderModal());
+$('#capFilterBook').addEventListener('change', () => Captures.renderModal());
+$('#importFile').addEventListener('change', e => {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  if (file) Captures.importFile(file);
+});
+
+// Buscador
 let searchTimeout;
 $('#searchInput').addEventListener('input', e => {
   clearTimeout(searchTimeout);
-  searchTimeout = setTimeout(() => performSearch(e.target.value), 180);
+  searchTimeout = setTimeout(() => Search.run(e.target.value), 160);
 });
 $('#searchClear').addEventListener('click', () => {
   $('#searchInput').value = '';
-  performSearch('');
+  Search.run('');
   $('#searchInput').focus();
 });
-$('#playAllQueue').addEventListener('click', playAllSearchQueue);
+$('#searchModes').addEventListener('click', e => {
+  const btn = e.target.closest('.search-mode');
+  if (btn) Search.setMode(btn.dataset.mode);
+});
+$('#playAllQueue').addEventListener('click', () => Player.playAllSearch());
 
 // ============================================================
-// INIT
+// ARRANQUE
 // ============================================================
+Sync.init();
+Captures.init();
+Search.build();
 renderChips();
 renderCatalog();
-document.querySelector('.book[data-book="fm1"]')?.classList.add('open');
-// === AUTO-LOAD DE LOS 4 LIBROS ===
-async function autoLoadTexts(){
-  const files = ['libro1.txt','libro2.txt','libro3.txt','libro4.txt'];
-  let ok = 0;
-  for(const name of files){
-    try {
-      const res = await fetch(name);
-      if(!res.ok) continue;
-      const text = await res.text();
-      const bookKey = name.replace('.txt','');
-      const codes = BOOK_MAP[bookKey];
-      if(!codes) continue;
-      const chapters = splitChapters(text);
-      chapters.forEach((chapText, i) => {
-        if(codes[i]){ TEXTS[codes[i]] = parseParagraphs(chapText); ok++; }
-      });
-    } catch(e){ console.warn('No se pudo cargar', name, e); }
+Capture.init();
+
+(function initShell() {
+  const totalSec = ALL.reduce((s, c) => s + (c.duracion || 0), 0);
+  $('#metaLibros').textContent = MANIFEST.colecciones.reduce((s, c) => s + c.libros.length, 0);
+  $('#metaAudios').textContent = ALL.length;
+  $('#metaHoras').textContent = fmtHoras(totalSec);
+  $('#footCounts').textContent = `${MANIFEST.obra.titulo} · ${MANIFEST.obra.autor} — ${ALL.length} audios, ${fmtHoras(totalSec)} de lectura.`;
+  $('#footStatus').textContent = 'Las marcas manuales y las capturas se guardan en este navegador. Los textos se leen del servidor cuando abrís un capítulo.';
+  const sel = $('#capFilterBook');
+  sel.innerHTML = '<option value="">Todos los libros</option>' +
+    MANIFEST.colecciones.reduce((acc, col) => acc.concat(col.libros), [])
+      .map(l => `<option value="${esc(l.titulo)}">${esc(l.numero)} · ${esc(l.titulo)}</option>`).join('');
+  if (!Store.available) Notices.storage(Store.lastError || 'bloqueado');
+  if (location.protocol === 'file:') {
+    Notices.show({
+      title: 'Abriste el archivo directamente',
+      text: 'El catálogo y el audio funcionan igual, pero el navegador no deja leer los .txt del servidor desde file://. Abrí la página desde su dirección web, o cargá los .txt a mano desde el modo estudio.',
+      kind: 'info',
+      sticky: true
+    });
   }
-  if(TEXTS['FM3-02a']) TEXTS['FM3-02b'] = TEXTS['FM3-02a'];
-  if(TEXTS['FM4-03a']) TEXTS['FM4-03b'] = TEXTS['FM4-03a'];
-  if(TEXTS['FM4-06a']) TEXTS['FM4-06b'] = TEXTS['FM4-06a'];
-  if(ok > 0){ saveTexts(); console.log('Textos cargados automáticamente:', ok, 'capítulos'); }
-}
-autoLoadTexts();
+  Captures.updateBadges();
+  Captures.renderCurrent();
+  // limpiar el almacén de textos de la versión anterior (570 KB que ya no se usan)
+  Store.remove('sant-mat-texts-v1');
+})();
 
-// === RELOJ DEL MINI-REPRODUCTOR ===
-function updatePlayerTime(){
-  if(!state.current) return;
-  const cur = state.isDemo ? state.demoTime : audio.currentTime;
-  const dur = state.isDemo
-    ? state.demoDuration
-    : (isNaN(audio.duration) || !audio.duration ? parseDuration(state.current.duration) : audio.duration);
-  const el = document.getElementById('playerTime');
-  if(el) el.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
-}
-setInterval(updatePlayerTime, 250);
-audio.addEventListener('loadedmetadata', updatePlayerTime);
-
-// === MARCAS MANUALES DE SINCRONÍA ===
-function saveMarks(){
-  try { localStorage.setItem('sant-mat-marks-v1', JSON.stringify(SYNC_MARKS)); } catch(e){}
-}
-
-function updateMarkCount(){
-  const code = state.current?.code;
-  const count = (SYNC_MARKS[code] || []).length;
-  const el = document.getElementById('markCount');
-  if(el) el.textContent = count + (count === 1 ? ' marca' : ' marcas');
-}
-
-document.getElementById('markBtn')?.addEventListener('click', () => {
-  const cur = state.current;
-  if (!cur) return;
-  const t = state.isDemo ? state.demoTime : audio.currentTime;
-  if (!SYNC_MARKS[cur.code]) SYNC_MARKS[cur.code] = [];
-  SYNC_MARKS[cur.code].push(Math.round(t * 10) / 10);
-  saveMarks();
-  updateMarkCount();
-  flash(`Párrafo ${SYNC_MARKS[cur.code].length} marcado en ${fmtTime(t)}`);
-});
-
-document.getElementById('undoMarkBtn')?.addEventListener('click', () => {
-  const cur = state.current;
-  if (!cur || !SYNC_MARKS[cur.code] || SYNC_MARKS[cur.code].length === 0) return;
-  SYNC_MARKS[cur.code].pop();
-  saveMarks();
-  updateMarkCount();
-  flash('Última marca eliminada');
-});
-
-document.getElementById('exportMarksBtn')?.addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(SYNC_MARKS, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'sant-mat-marcas-' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-// Actualizar contador al abrir Estudio o cambiar de capítulo
-const _origLoadStudyText = loadStudyText;
-loadStudyText = function(){
-  _origLoadStudyText.apply(this, arguments);
-  updateMarkCount();
-};
 </script>
 </body>
 </html>
